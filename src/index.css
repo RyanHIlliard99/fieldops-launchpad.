@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 9rem; }
+body { @apply text-zinc-100 antialiased; }
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.stripe { background: repeating-linear-gradient(-45deg, #f59e0b 0 10px, #18181b 10px 20px); }
+
+@media print {
+  @page { size: letter; margin: 0.4in; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  a { color: #000 !important; text-decoration: none !important; }
+}
+.print-only { display: none; }
+
+/* -------------------------------------------------------------------------
+   SUNLIGHT MODE — high-contrast light theme for outdoor screens.
+   Toggled by adding .sun to <html>. Overrides the dark utility classes.
+   ------------------------------------------------------------------------- */
+html.sun, html.sun body { background: #ffffff; color: #09090b; }
+html.sun .grid-bg { background-color: #fff; background-image:
+  linear-gradient(rgba(0,0,0,0.035) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(0,0,0,0.035) 1px, transparent 1px); }
+html.sun .bg-zinc-950 { background-color: #ffffff; }
+html.sun .bg-zinc-950\/90, html.sun .supports-\[backdrop-filter\]\:bg-zinc-950\/75 { background-color: rgba(255,255,255,0.94); }
+html.sun .bg-zinc-900, html.sun .bg-zinc-900\/80 { background-color: #f4f4f5; }
+html.sun .bg-zinc-800 { background-color: #e4e4e7; }
+html.sun .hover\:bg-zinc-700:hover { background-color: #d4d4d8; }
+html.sun .hover\:bg-zinc-900:hover { background-color: #e4e4e7; }
+html.sun .text-white, html.sun .text-zinc-100 { color: #09090b; }
+html.sun .text-zinc-200 { color: #18181b; }
+html.sun .text-zinc-300 { color: #27272a; }
+html.sun .text-zinc-400, html.sun .hover\:text-zinc-200:hover { color: #3f3f46; }
+html.sun .text-zinc-500, html.sun .text-zinc-600 { color: #52525b; }
+html.sun .placeholder-zinc-600::placeholder { color: #71717a; }
+html.sun .ring-zinc-800 { --tw-ring-color: #a1a1aa; }
+html.sun .ring-zinc-700, html.sun .ring-zinc-600 { --tw-ring-color: #71717a; }
+html.sun .border-zinc-800, html.sun .divide-zinc-800 > * + * { border-color: #d4d4d8; }
+html.sun .border-zinc-500 { border-color: #52525b; }
+html.sun .text-emerald-300, html.sun .text-emerald-400, html.sun .text-emerald-300\/80, html.sun .text-emerald-300\/90 { color: #047857; }
+html.sun .text-amber-300 { color: #92400e; }
+html.sun .text-amber-400 { color: #b45309; }
+html.sun .text-red-400 { color: #b91c1c; }
+html.sun .bg-emerald-500\/\[0\.07\] { background-color: rgba(16,185,129,0.10); }
+html.sun .bg-red-500\/\[0\.07\] { background-color: rgba(239,68,68,0.08); }
+html.sun .bg-emerald-500 .text-zinc-950, html.sun .text-zinc-950 { color: #052e1c; }
+html.sun option { background: #fff; color: #09090b; }
+summary::-webkit-details-marker { display: none; }
+details[open] > summary svg { transform: rotate(180deg); }
