@@ -45,7 +45,7 @@ When you've confirmed a tool's free tier yourself, set its `verified` field (e.g
 
 1. **Email capture.** Create a free form at formspree.io and paste the form ID into `EMAIL_CAPTURE.formspreeId` in `src/config.js`. The signup box stays hidden until you do. To send the starter sheet automatically, use Formspree's autoresponse, or connect it to Kit (ConvertKit).
 2. **Analytics.** Make a free account with Plausible, Umami or Google Analytics 4, then fill in `ANALYTICS.provider` and `ANALYTICS.siteId`. Events tracked: `Outbound Click` (with tool name, so you can see which affiliate links get clicked), `Step Complete`, `Email Signup`, `Print Sheet`, `Calendar Download`.
-3. **Link previews.** Set `VITE_SITE_URL=https://your-domain.com` in `.env` (or as an environment variable on Vercel/Netlify) so Facebook, Reddit and iMessage show the preview card.
+3. **Link previews.** Set `VITE_SITE_URL=https://your-domain.com` in `.env` (or as an environment variable in Netlify) so Facebook, Reddit and iMessage show the preview card.
 4. **Links.** Run `npm run check-links`. "BLOCKED" means the site refuses bots (Adobe, Aspen Grove and MSI do this), so open those by hand. "BROKEN" means fix it.
 5. **Offline mode.** The app installs to the home screen and works offline on the normal build. After a big update, bump `VERSION` in `public/sw.js` so phones pick it up quickly.
 
@@ -86,8 +86,8 @@ Base44 builds apps from prompts and doesn't import a Vite project directly. Uplo
 
 | Host | Steps |
 |---|---|
-| **Vercel** | Push to GitHub → vercel.com → New Project → import repo. Vercel detects Vite automatically (build `npm run build`, output `dist`). |
-| **Netlify** | Push to GitHub → "Add new site" → build `npm run build`, publish `dist`. Or run `npm run build` and drag `dist/` onto app.netlify.com/drop. |
+| **Netlify (this project's host)** | Connected to this GitHub repo; every push to `main` redeploys automatically. Settings live in `netlify.toml`. Netlify's free plan allows commercial use (affiliate links). |
+| **Vercel** | Not recommended here: the free Hobby plan is non-commercial only, and affiliate sites need the paid Pro plan. |
 | **Anywhere** | `npm run build:single` → upload the single `dist/index.html`. |
 
 ## Scripts
