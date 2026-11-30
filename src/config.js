@@ -34,7 +34,7 @@ export const SITE = {
 // form-post URL; the app POSTs JSON: { email, region, source }.
 // ---------------------------------------------------------------------------
 export const EMAIL_CAPTURE = {
-  formspreeId: '', // YOUR_FORMSPREE_FORM_ID
+  formspreeId: 'xzerlyze', // FieldOps Starter Sheet form → ryanhilliard99@gmail.com
   endpoint: '', // optional: overrides formspreeId with any JSON POST endpoint
   headline: 'Get your starter sheet + quarterly tax reminders',
   pitch: 'One email with your $0 stack links, then a short reminder before each IRS estimated-tax due date. No spam, unsubscribe anytime.',
