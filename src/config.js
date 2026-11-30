@@ -50,8 +50,8 @@ export const EMAIL_CAPTURE = {
 // 'Step Complete', 'Email Signup', 'Print Sheet'.
 // ---------------------------------------------------------------------------
 export const ANALYTICS = {
-  provider: '', // 'plausible' | 'umami' | 'ga4'
-  siteId: '',
+  provider: 'ga4', // 'plausible' | 'umami' | 'ga4'
+  siteId: 'G-KGRMHYVNRQ', // FieldOps Web stream (Google Analytics 4)
   scriptSrc: '',
 };
 

@@ -852,7 +852,7 @@ export default function App() {
             <div className="mt-2 space-y-2">
               <p>Your checklist progress, notes, state and field kit are stored only in this browser (localStorage). They are never sent to us.</p>
               <p>If you submit your email, it is sent to our email provider only to deliver the starter sheet and tax-date reminders. You can unsubscribe at any time.</p>
-              <p>We may use privacy-friendly analytics to count page views and which tool links get clicked. We don't sell personal information.</p>
+              <p>We use Google Analytics, which sets cookies, to count visits and see which tool links get clicked. You can block it with your browser's privacy settings or an ad blocker, and the app works the same. We don't sell personal information.</p>
               <p>Outbound links go to third-party sites with their own privacy policies.</p>
             </div>
           </details>
