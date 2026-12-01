@@ -856,6 +856,9 @@ export default function App() {
               <p>Outbound links go to third-party sites with their own privacy policies.</p>
             </div>
           </details>
+          <p>
+            <a href="/compare" className="font-bold text-zinc-300 underline underline-offset-2">Why use this? See doing it yourself vs. the launchpad →</a>
+          </p>
           <p className="font-mono text-zinc-600">© {new Date().getFullYear()} {SITE.name}</p>
         </div>
       </footer>

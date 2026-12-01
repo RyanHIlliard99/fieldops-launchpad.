@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 
@@ -7,4 +8,14 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 export default defineConfig(({ mode }) => ({
   plugins: mode === 'single' ? [react(), viteSingleFile()] : [react()],
   server: { port: 5173 },
+  // Two pages: the launchpad (/) and the comparison page (/compare).
+  // The single-file build only bundles the launchpad.
+  build: mode === 'single' ? {} : {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        compare: resolve(__dirname, 'compare.html'),
+      },
+    },
+  },
 }));

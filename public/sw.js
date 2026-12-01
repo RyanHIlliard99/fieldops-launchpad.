@@ -1,7 +1,7 @@
 // FieldOps Launchpad service worker: offline app shell.
 // Bump VERSION whenever you deploy a change you want users to get right away.
-const VERSION = 'fieldops-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/icon-192.png'];
+const VERSION = 'fieldops-v3';
+const SHELL = ['/', '/compare', '/manifest.webmanifest', '/icon.svg', '/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -18,14 +18,15 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
-  // Pages: network first, fall back to cached shell when offline.
+  // Pages: network first; offline, serve that same page from cache
+  // (each page cached under its own path), falling back to the launchpad.
   if (req.mode === 'navigate') {
+    const key = new URL(req.url).pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
     e.respondWith(
       fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put('/index.html', copy));
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(key, copy)); }
         return res;
-      }).catch(() => caches.match('/index.html'))
+      }).catch(() => caches.match(key).then((hit) => hit || caches.match('/')))
     );
     return;
   }
