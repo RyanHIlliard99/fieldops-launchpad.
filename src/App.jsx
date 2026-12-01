@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   SITE, TOOLS_CONFIG, STEPS, VENDORS, VENDOR_FILTERS, FIELD_KIT, US_STATES,
-  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE,
+  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE, ABOUT,
 } from './config.js';
 import { track } from './analytics.js';
 
@@ -501,7 +501,10 @@ function StepCard({ step, index, done, skipped, open, onToggleOpen, onToggleDone
 // Email capture
 // ---------------------------------------------------------------------------
 function EmailCapture({ region }) {
-  const endpoint = EMAIL_CAPTURE.endpoint || (EMAIL_CAPTURE.formspreeId ? `https://formspree.io/f/${EMAIL_CAPTURE.formspreeId}` : '');
+  const usingKit = !!EMAIL_CAPTURE.kitFormId;
+  const endpoint = usingKit
+    ? `https://app.kit.com/forms/${encodeURIComponent(EMAIL_CAPTURE.kitFormId)}/subscriptions`
+    : EMAIL_CAPTURE.endpoint || (EMAIL_CAPTURE.formspreeId ? `https://formspree.io/f/${EMAIL_CAPTURE.formspreeId}` : '');
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | ok | error
   if (!endpoint) return null;
@@ -511,14 +514,21 @@ function EmailCapture({ region }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus('invalid'); return; }
     setStatus('sending');
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, region, source: 'fieldops-launchpad' }),
-      });
+      let res;
+      if (usingKit) {
+        const body = new FormData();
+        body.append('email_address', email);
+        res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      } else {
+        res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, region, source: 'fieldops-launchpad' }),
+        });
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus('ok');
-      track('Email Signup', { region: region || 'none' });
+      track('Email Signup', { region: region || 'none', provider: usingKit ? 'kit' : 'formspree' });
     } catch {
       setStatus('error');
     }
@@ -534,7 +544,14 @@ function EmailCapture({ region }) {
         </div>
       </div>
       {status === 'ok' ? (
-        <p className="mt-4 rounded-xl bg-emerald-500/10 p-3 text-sm font-bold text-emerald-300 ring-1 ring-emerald-500/40">You're in. Check your inbox (and spam folder) for the starter sheet.</p>
+        <div className="mt-4 rounded-xl bg-emerald-500/10 p-4 text-sm text-emerald-300 ring-1 ring-emerald-500/40">
+          <p className="font-bold">
+            You're in.{usingKit ? ' Check your inbox (and spam folder) to confirm your email.' : " We'll email you before each IRS due date."}
+          </p>
+          <a href={EMAIL_CAPTURE.starterSheetUrl} target="_blank" rel="noopener" onClick={() => track('Starter Sheet Download', { from: 'signup' })} className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-500 px-4 font-black text-zinc-950 hover:bg-emerald-400">
+            Download your starter sheet (PDF)
+          </a>
+        </div>
       ) : (
         <form onSubmit={submit} className="mt-4 flex flex-col gap-2 sm:flex-row" noValidate>
           <label htmlFor="email" className="sr-only">Email address</label>
@@ -795,6 +812,9 @@ export default function App() {
             </label>
             {state.region && <p className="text-xs text-zinc-500">Check {state.region}'s rules on local business licenses and state estimated taxes.</p>}
           </div>
+          <p className="mt-3 flex items-center gap-2 text-sm font-bold text-zinc-300">
+            <Icon.Shield className="h-4 w-4 shrink-0 text-emerald-400" /> {ABOUT.tagline}
+          </p>
           <p className="mt-3 text-xs leading-relaxed text-zinc-500">{LICENSE_NOTE}</p>
         </section>
 
@@ -823,6 +843,19 @@ export default function App() {
             <p className="mt-1 text-sm font-semibold">Pack your field kit, print your starter sheet, and watch your inbox for vendor approvals.</p>
           </div>
         )}
+
+        <section className="mt-6 rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800" aria-labelledby="about-title">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-black text-zinc-950" aria-hidden="true">
+              {ABOUT.name.split(' ').map((w) => w[0]).join('')}
+            </span>
+            <div>
+              <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Who built this</p>
+              <h2 id="about-title" className="font-black text-white">{ABOUT.name} · {ABOUT.tagline.replace('Built by a ', '')}</h2>
+            </div>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-300">{ABOUT.body}</p>
+        </section>
 
         <EmailCapture region={state.region} />
 

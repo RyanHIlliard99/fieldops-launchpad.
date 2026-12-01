@@ -34,10 +34,23 @@ export const SITE = {
 // form-post URL; the app POSTs JSON: { email, region, source }.
 // ---------------------------------------------------------------------------
 export const EMAIL_CAPTURE = {
+  // Kit (kit.com, free up to 10,000 subscribers). Paste the form's numeric ID.
+  // When set, signups go to Kit, which sends the welcome email with the
+  // starter sheet, and you schedule the 4 tax-reminder broadcasts there.
+  kitFormId: '', // YOUR_KIT_FORM_ID
+  // Fallback: Formspree (signups arrive in your Gmail). Used only if kitFormId is ''.
   formspreeId: 'xzerlyze', // FieldOps Starter Sheet form → ryanhilliard99@gmail.com
-  endpoint: '', // optional: overrides formspreeId with any JSON POST endpoint
-  headline: 'Get your starter sheet + quarterly tax reminders',
-  pitch: 'One email with your $0 stack links, then a short reminder before each IRS estimated-tax due date. No spam, unsubscribe anytime.',
+  endpoint: '', // optional: any other JSON POST endpoint
+  headline: 'Get your free starter sheet + tax-date reminders',
+  pitch: 'Your $0 stack on one printable page, plus a heads-up email before each IRS estimated-tax due date. No spam, unsubscribe anytime.',
+  starterSheetUrl: '/starter-sheet.pdf',
+};
+
+// Who built this — shown in the About card. Keep it true; edit freely.
+export const ABOUT = {
+  name: 'Ryan Hilliard',
+  tagline: 'Built by a former field inspector',
+  body: "I'm Ryan. I worked as a field inspector before moving into consulting with other companies. I built FieldOps Launchpad to put the whole setup in one free checklist, in the right order: EIN, banking, quarterly taxes, mileage, insurance, and the vendor networks, so new inspectors can spend their time getting work instead of researching tools.",
 };
 
 // ---------------------------------------------------------------------------
