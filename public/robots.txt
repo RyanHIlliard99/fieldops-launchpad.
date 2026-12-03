@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fieldops-launchpad.netlify.app/sitemap.xml

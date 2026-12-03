@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   SITE, TOOLS_CONFIG, STEPS, VENDORS, VENDOR_FILTERS, FIELD_KIT, US_STATES,
-  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE, ABOUT,
+  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE, ABOUT, PAY_REALITY, CALC_DEFAULTS, ASK_FAQ,
 } from './config.js';
 import { track } from './analytics.js';
 
@@ -97,6 +97,9 @@ const Icon = {
   Sun: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>),
   Moon: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" /></svg>),
   Calendar: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>),
+  Menu: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" {...p}><path d="M4 7h16M4 12h16M4 17h16" /></svg>),
+  Chat: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z" /></svg>),
+  Send: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>),
   Mail: (p) => (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>),
 };
 
@@ -154,8 +157,18 @@ const HeaderBtn = ({ children, className = '', ...rest }) => (
 // ---------------------------------------------------------------------------
 // Sticky header / progress dashboard
 // ---------------------------------------------------------------------------
-function Header({ doneCount, total, minutesLeft, onReset, onPrint, onOpenKit, kitDone, theme, onTheme }) {
+const NAV_LINKS = [
+  { href: '#setup', label: 'Setup steps' },
+  { href: '#pay', label: 'What it pays' },
+  { href: '#calc', label: 'Job calculator' },
+  { href: '#companies', label: 'Companies hiring' },
+  { href: '/compare', label: 'DIY vs. this' },
+  { href: '/starter-sheet.pdf', label: 'Starter sheet (PDF)', external: true },
+];
+
+function Header({ doneCount, total, minutesLeft, onReset, onPrint, onOpenKit, kitDone, theme, onTheme, onAsk, onNavigate }) {
   const [confirming, setConfirming] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const pct = Math.round((doneCount / total) * 100);
 
   useEffect(() => {
@@ -164,51 +177,108 @@ function Header({ doneCount, total, minutesLeft, onReset, onPrint, onOpenKit, ki
     return () => clearTimeout(t);
   }, [confirming]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const go = (link) => {
+    setMenuOpen(false);
+    track('Nav Click', { to: link.href });
+    if (link.href.startsWith('#')) onNavigate(link.href.slice(1));
+  };
+
+  const tool = 'flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-bold text-zinc-200 hover:bg-zinc-800';
+
   return (
     <header className="no-print sticky top-0 z-30 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur supports-[backdrop-filter]:bg-zinc-950/75">
-      <div className="mx-auto max-w-3xl px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div className="mx-auto max-w-5xl px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
+          <a href="/" className="flex min-w-0 items-center gap-2" aria-label="FieldOps Launchpad home">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-500 text-zinc-950">
               <Icon.Bolt className="h-5 w-5" />
             </span>
             <span className="text-[15px] font-black leading-[1.05] tracking-tight sm:text-lg">
               FieldOps <br className="sm:hidden" /><span className="text-emerald-400">Launchpad</span>
             </span>
-          </div>
+          </a>
+
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {NAV_LINKS.slice(0, 5).map((l) => (
+              <a key={l.href} href={l.href} onClick={(e) => { if (l.href.startsWith('#')) e.preventDefault(); go(l); }} className="rounded-lg px-3 py-2 text-sm font-bold text-zinc-300 hover:bg-zinc-800 hover:text-white">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
           <div className="flex shrink-0 items-center gap-1.5">
-            <HeaderBtn onClick={onOpenKit} className="bg-amber-400/10 text-amber-300 ring-amber-400/30 hover:bg-amber-400/20" aria-label="Open field kit checklist">
-              <Icon.Box className="h-4 w-4" />
-              <span className="hidden sm:inline">Field Kit</span>
-              <span className="font-mono">{kitDone}/{FIELD_KIT.length}</span>
+            <HeaderBtn onClick={onAsk} className="bg-emerald-500 text-zinc-950 ring-emerald-500 hover:bg-emerald-400" aria-label="Ask FieldOps a question">
+              <Icon.Chat className="h-4 w-4" />
+              <span>Ask</span>
             </HeaderBtn>
             <HeaderBtn
-              onClick={onTheme}
+              onClick={() => setMenuOpen((o) => !o)}
               className="bg-zinc-800 text-zinc-200 ring-zinc-700 hover:bg-zinc-700"
-              aria-label={theme === 'sun' ? 'Switch to night mode' : 'Switch to sunlight mode'}
-              title={theme === 'sun' ? 'Night mode' : 'Sunlight mode (high contrast for outdoors)'}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             >
-              {theme === 'sun' ? <Icon.Moon className="h-4 w-4" /> : <Icon.Sun className="h-4 w-4" />}
-            </HeaderBtn>
-            <HeaderBtn onClick={onPrint} className="bg-zinc-800 text-zinc-200 ring-zinc-700 hover:bg-zinc-700" aria-label="Print or save PDF starter sheet">
-              <Icon.Print className="h-4 w-4" />
-              <span className="hidden sm:inline">Print / PDF</span>
-            </HeaderBtn>
-            <HeaderBtn
-              onClick={() => (confirming ? (onReset(), setConfirming(false)) : setConfirming(true))}
-              className={confirming ? 'bg-red-500 text-white ring-red-400' : 'bg-zinc-800 text-zinc-400 ring-zinc-700 hover:text-zinc-200'}
-            >
-              {confirming ? 'Confirm?' : 'Reset'}
+              {menuOpen ? <Icon.Close className="h-5 w-5" /> : <Icon.Menu className="h-5 w-5" />}
+              <span className="hidden sm:inline">Menu</span>
             </HeaderBtn>
           </div>
         </div>
 
+        {menuOpen && (
+          <div id="site-menu" className="mt-3 grid gap-3 rounded-2xl bg-zinc-900 p-3 ring-1 ring-zinc-700 sm:grid-cols-2">
+            <div>
+              <p className="px-3 pb-1 font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Go to</p>
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target={l.external ? '_blank' : undefined}
+                  rel={l.external ? 'noopener' : undefined}
+                  onClick={(e) => { if (l.href.startsWith('#')) e.preventDefault(); go(l); }}
+                  className={tool}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+            <div>
+              <p className="px-3 pb-1 font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Tools</p>
+              <button className={tool} onClick={() => { setMenuOpen(false); onOpenKit(); }}>
+                <Icon.Box className="h-5 w-5 text-amber-400" /> Field kit checklist <span className="ml-auto font-mono text-xs text-amber-300">{kitDone}/{FIELD_KIT.length}</span>
+              </button>
+              <button className={tool} onClick={onTheme}>
+                {theme === 'sun' ? <Icon.Moon className="h-5 w-5" /> : <Icon.Sun className="h-5 w-5" />}
+                {theme === 'sun' ? 'Night mode' : 'Sunlight mode (outdoors)'}
+              </button>
+              <button className={tool} onClick={() => { setMenuOpen(false); onPrint(); }}>
+                <Icon.Print className="h-5 w-5" /> Print my checklist
+              </button>
+              <button className={tool} onClick={() => { setMenuOpen(false); onNavigate('backup'); }}>
+                <Icon.Shield className="h-5 w-5" /> Back up my progress
+              </button>
+              <button
+                className={`${tool} ${confirming ? 'bg-red-500 text-white hover:bg-red-500' : 'text-zinc-400'}`}
+                onClick={() => (confirming ? (onReset(), setConfirming(false), setMenuOpen(false)) : setConfirming(true))}
+              >
+                <Icon.Close className="h-5 w-5" /> {confirming ? 'Tap again to erase all progress' : 'Reset progress'}
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="mt-3">
           <div className="mb-1.5 flex items-baseline justify-between text-xs">
             <span className="font-bold text-zinc-200">
-              <span className="font-mono text-emerald-400">{doneCount}</span> of {total} Steps Complete
+              <span className="font-mono text-emerald-400">{doneCount}</span> of {total} steps done
             </span>
-            <span className="font-mono text-zinc-400">{minutesLeft > 0 ? `~${minutesLeft} min left` : 'Stack complete ✓'}</span>
+            <span className="font-mono text-zinc-400">{minutesLeft > 0 ? `~${minutesLeft} min left` : 'Set up ✓ Go apply'}</span>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Setup progress">
             <div className="h-full rounded-full bg-emerald-500 transition-all duration-500" style={{ width: `${pct}%` }} />
@@ -498,6 +568,193 @@ function StepCard({ step, index, done, skipped, open, onToggleOpen, onToggleDone
 }
 
 // ---------------------------------------------------------------------------
+// What it pays (sourced)
+// ---------------------------------------------------------------------------
+function PaySection() {
+  return (
+    <section id="pay" className="scroll-mt-40 rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800" aria-labelledby="pay-title">
+      <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">Real numbers, with sources</p>
+      <h2 id="pay-title" className="mt-1 text-2xl font-black text-white">{PAY_REALITY.headline}</h2>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">{PAY_REALITY.intro}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {PAY_REALITY.items.map((it) => (
+          <div key={it.label} className="flex flex-col rounded-xl bg-zinc-950 p-4 ring-1 ring-zinc-800">
+            <p className="text-xs font-bold text-zinc-400">{it.label}</p>
+            <p className="mt-1 text-xl font-black leading-tight text-emerald-400">{it.value}</p>
+            <p className="mt-2 flex-1 text-xs leading-relaxed text-zinc-400">{it.detail}</p>
+            <a href={it.url} target="_blank" rel="noopener noreferrer" className="mt-2 text-[11px] font-bold text-zinc-500 underline underline-offset-2 hover:text-zinc-300">
+              Source: {it.source}
+            </a>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 rounded-xl bg-amber-400/[0.07] p-3 text-sm leading-relaxed text-zinc-300 ring-1 ring-amber-400/30">{PAY_REALITY.catch}</p>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// "Is this job worth it?" calculator
+// ---------------------------------------------------------------------------
+function JobCalculator() {
+  const [pay, setPay] = useState(CALC_DEFAULTS.pay);
+  const [miles, setMiles] = useState(CALC_DEFAULTS.miles);
+  const [minutes, setMinutes] = useState(CALC_DEFAULTS.minutes);
+  const [target, setTarget] = useState(25);
+
+  const num = (v) => (Number.isFinite(+v) && +v >= 0 ? +v : 0);
+  const carCost = num(miles) * SITE.irsMileageRate;
+  const net = num(pay) - carCost;
+  const hours = num(minutes) / 60;
+  const hourly = hours > 0 ? net / hours : 0;
+  const verdict =
+    net <= 0 ? { t: 'Losing money', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'After car costs, this job pays nothing. Pass, or only take it if it\'s already on your route.' }
+    : hourly >= num(target) ? { t: 'Worth it', c: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/40', d: 'Clears your target rate. Take it, and stack nearby jobs to do even better.' }
+    : hourly >= num(target) * 0.6 ? { t: 'Borderline', c: 'bg-amber-400/15 text-amber-300 ring-amber-400/40', d: 'Only worth it if you batch it with other jobs in the same area.' }
+    : { t: 'Pass', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'Well under your target. Skip it unless it\'s on the way to better-paying work.' };
+
+  const field = (label, value, set, suffix, step = 1, prefix = '') => (
+    <label className="block">
+      <span className="text-xs font-bold text-zinc-400">{label}</span>
+      <span className="mt-1 flex min-h-[48px] items-center rounded-xl bg-zinc-950 px-3 ring-1 ring-zinc-700 focus-within:ring-2 focus-within:ring-emerald-500/60">
+        {prefix && <span className="mr-1 font-bold text-zinc-500">{prefix}</span>}
+        <input type="number" inputMode="decimal" min="0" step={step} value={value} onChange={(e) => set(e.target.value)} className="w-full bg-transparent text-base font-bold text-zinc-100 focus:outline-none" />
+        {suffix && <span className="ml-1 shrink-0 text-xs font-bold text-zinc-500">{suffix}</span>}
+      </span>
+    </label>
+  );
+  const money = (n) => (n < 0 ? '−$' : '$') + Math.abs(n).toFixed(2);
+
+  return (
+    <section id="calc" className="scroll-mt-40 rounded-2xl bg-zinc-900 p-5 ring-1 ring-emerald-500/30" aria-labelledby="calc-title">
+      <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">Free tool</p>
+      <h2 id="calc-title" className="mt-1 text-2xl font-black text-white">Is this job worth it?</h2>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">Enter any offer. We subtract your real car cost (the IRS rate covers gas, wear and insurance) and show what you actually make per hour.</p>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {field('Pay for the job', pay, setPay, '', 1, '$')}
+        {field('Extra miles (round trip)', miles, setMiles, 'mi')}
+        {field('Total time (drive + on site)', minutes, setMinutes, 'min', 5)}
+        {field('My target rate', target, setTarget, '/hr', 1, '$')}
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1.3fr]">
+        <div className="rounded-xl bg-zinc-950 p-4 ring-1 ring-zinc-800">
+          <dl className="space-y-1.5 text-sm">
+            <div className="flex justify-between gap-3"><dt className="text-zinc-400">Pay</dt><dd className="font-mono font-bold text-zinc-200">{money(num(pay))}</dd></div>
+            <div className="flex justify-between gap-3"><dt className="text-zinc-400">Car cost ({num(miles)} mi × ${SITE.irsMileageRate})</dt><dd className="font-mono font-bold text-zinc-200">−{money(carCost).replace('−', '')}</dd></div>
+            <div className="flex justify-between gap-3 border-t border-zinc-800 pt-1.5"><dt className="font-bold text-zinc-200">You keep</dt><dd className="font-mono font-black text-white">{money(net)}</dd></div>
+          </dl>
+        </div>
+        <div className={`rounded-xl p-4 ring-1 ${verdict.c}`} aria-live="polite">
+          <p className="text-xs font-bold uppercase tracking-wide">Real hourly rate</p>
+          <p className="text-3xl font-black text-white">{hours > 0 ? money(hourly) : '—'}<span className="text-base font-bold text-zinc-400">/hr</span></p>
+          <p className="mt-1 font-black">{verdict.t}</p>
+          <p className="mt-0.5 text-sm text-zinc-300">{verdict.d}</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <ExtLink href={TOOLS_CONFIG.stride.url} trackName="Stride (calculator)">Log these miles free with Stride</ExtLink>
+        <ExtLink href={TOOLS_CONFIG.myway.url} variant="ghost" trackName="MyWay (calculator)">Cut drive time with MyWay</ExtLink>
+      </div>
+      <p className="mt-3 text-xs text-zinc-500">Estimate only. Car cost uses the {SITE.irsMileageYear} IRS standard mileage rate. Your real costs vary.</p>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Ask FieldOps (AI helper). Uses /api/ask when AI is switched on; otherwise
+// answers instantly from ASK_FAQ.
+// ---------------------------------------------------------------------------
+function localAnswer(question) {
+  const q = question.toLowerCase();
+  let best = null; let score = 0;
+  for (const f of ASK_FAQ) {
+    const s = f.keys.reduce((n, k) => n + (q.includes(k) ? (k.length > 4 ? 2 : 1) : 0), 0);
+    if (s > score) { score = s; best = f; }
+  }
+  return best
+    ? best.a
+    : "I don't have a quick answer for that one. Try a question about pay, licenses, EINs, taxes, mileage, insurance, which companies to apply to, or scams. Or work through the setup steps on this page.";
+}
+
+function AskFieldOps({ open, onClose }) {
+  const [msgs, setMsgs] = useState([{ role: 'assistant', content: "Hey, I'm the FieldOps helper. Ask me anything about getting started as a 1099 field inspector: pay, taxes, which companies to apply to, gear, scams." }]);
+  const [input, setInput] = useState('');
+  const [busy, setBusy] = useState(false);
+  const listRef = React.useRef(null);
+
+  useEffect(() => { listRef.current?.scrollTo({ top: 1e6, behavior: 'smooth' }); }, [msgs, busy]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const ask = async (text) => {
+    const q = text.trim().slice(0, 500);
+    if (!q || busy) return;
+    const next = [...msgs, { role: 'user', content: q }];
+    setMsgs(next); setInput(''); setBusy(true);
+    track('Ask Question', { length: q.length });
+    let answer = '';
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 25000);
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: next.slice(-8).filter((m, i) => !(i === 0 && m.role === 'assistant')) }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(t);
+      if (res.ok) answer = (await res.json()).answer || '';
+    } catch { /* fall back below */ }
+    if (!answer) answer = localAnswer(q);
+    setMsgs((m) => [...m, { role: 'assistant', content: answer }]);
+    setBusy(false);
+  };
+
+  if (!open) return null;
+  return (
+    <div className="no-print fixed inset-0 z-50 flex items-end justify-center sm:items-end sm:justify-end sm:p-4" role="dialog" aria-modal="true" aria-labelledby="ask-title">
+      <div className="absolute inset-0 bg-black/60 sm:bg-black/30" onClick={onClose} />
+      <div className="relative flex h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-zinc-900 ring-1 ring-zinc-700 sm:h-[600px] sm:rounded-3xl">
+        <div className="flex items-center justify-between gap-3 border-b border-zinc-800 p-4">
+          <div className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950"><Icon.Chat className="h-5 w-5" /></span>
+            <div>
+              <h2 id="ask-title" className="font-black text-white">Ask FieldOps</h2>
+              <p className="text-[11px] text-zinc-500">Can make mistakes · not tax or legal advice</p>
+            </div>
+          </div>
+          <button onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-800 text-zinc-300 hover:bg-zinc-700" aria-label="Close helper"><Icon.Close className="h-5 w-5" /></button>
+        </div>
+        <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
+          {msgs.map((m, i) => (
+            <div key={i} className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === 'user' ? 'ml-auto bg-emerald-500 font-semibold text-zinc-950' : 'bg-zinc-800 text-zinc-100'}`}>
+              {m.content}
+            </div>
+          ))}
+          {busy && <div className="w-16 rounded-2xl bg-zinc-800 px-3.5 py-2.5 text-sm text-zinc-400">…</div>}
+          {msgs.length === 1 && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {ASK_FAQ.slice(0, 5).map((f) => (
+                <button key={f.q} onClick={() => ask(f.q)} className="min-h-[40px] rounded-full bg-zinc-950 px-3 text-left text-xs font-bold text-zinc-300 ring-1 ring-zinc-700 hover:ring-emerald-500/60">{f.q}</button>
+              ))}
+            </div>
+          )}
+        </div>
+        <form onSubmit={(e) => { e.preventDefault(); ask(input); }} className="flex gap-2 border-t border-zinc-800 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <label htmlFor="ask-input" className="sr-only">Your question</label>
+          <input id="ask-input" value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} placeholder="e.g. Do I need a license?" autoComplete="off" className="min-h-[48px] flex-1 rounded-xl bg-zinc-950 px-3 text-base text-zinc-100 placeholder-zinc-600 ring-1 ring-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/60" />
+          <button type="submit" disabled={busy || !input.trim()} className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500 text-zinc-950 disabled:opacity-40" aria-label="Send"><Icon.Send className="h-5 w-5" /></button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Email capture
 // ---------------------------------------------------------------------------
 function EmailCapture({ region }) {
@@ -594,7 +851,7 @@ function BackupPanel({ state, onRestore }) {
   };
 
   return (
-    <details className="mt-3 rounded-2xl bg-zinc-900 ring-1 ring-zinc-800">
+    <details id="backup" className="mt-3 scroll-mt-40 rounded-2xl bg-zinc-900 ring-1 ring-zinc-800">
       <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 font-bold text-zinc-200">
         <span>Back up or move your progress</span>
         <Icon.Chevron className="h-5 w-5 text-zinc-500" />
@@ -741,8 +998,21 @@ export default function App() {
     return (STEPS.find((st) => !s.completed[st.id]) || STEPS[0]).id;
   });
   const [kitOpen, setKitOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
 
   useEffect(() => saveState(state), [state]);
+  useEffect(() => {
+    const h = window.location.hash.slice(1);
+    if (h === 'ask') setAskOpen(true);
+    else if (['setup', 'pay', 'calc', 'companies'].includes(h)) setTimeout(() => navigate(h), 150);
+  }, []);
+
+  const navigate = (id) => {
+    let target = id;
+    if (id === 'companies') { setOpenStep('vendors'); target = 'step-vendors'; }
+    if (id === 'backup') { const d = document.getElementById('backup'); if (d) d.open = true; }
+    setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
   useEffect(() => {
     document.documentElement.classList.toggle('sun', state.theme === 'sun');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', state.theme === 'sun' ? '#ffffff' : '#09090b');
@@ -789,35 +1059,54 @@ export default function App() {
         kitDone={kitDone}
         theme={state.theme}
         onTheme={() => setState((s) => ({ ...s, theme: s.theme === 'sun' ? 'night' : 'sun' }))}
+        onAsk={() => { setAskOpen(true); track('Ask Open', { from: 'header' }); }}
+        onNavigate={navigate}
       />
 
       <main className="no-print mx-auto max-w-3xl px-4 pb-16 pt-6">
-        <section className="mb-6">
+        <section className="mb-8">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-black tracking-wider text-emerald-300 ring-1 ring-emerald-500/30">
-            100% FREE · NO SIGN-UP · ~{TOTAL_MINUTES} MIN
+            FREE · NO SIGN-UP · ~{TOTAL_MINUTES} MIN
           </span>
-          <h1 className="mt-3 text-3xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
-            Build your <span className="text-emerald-400">$0/month</span> field-inspector stack.
+          <h1 className="mt-3 text-[2rem] font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
+            Get set up as a 1099 field inspector in <span className="text-emerald-400">30 minutes.</span>
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-400">
-            Skip the $30–$80/month software bundles. {STEPS.length} steps in the right order: EIN, banking, quarterly taxes, mileage, routing, photo proof and insurance. Then go straight to vetted vendor portals and start getting paid.
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-300">
+            The exact free tools, in the right order, then the companies that hire. No course. No $27 guide. No monthly software.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <label className="flex min-h-[48px] items-center gap-2 rounded-xl bg-zinc-900 px-3 ring-1 ring-zinc-800">
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button onClick={() => navigate('setup')} className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-black text-zinc-950 hover:bg-emerald-400">
+              Start step 1 <Icon.Send className="h-5 w-5" />
+            </button>
+            <button onClick={() => navigate('pay')} className="inline-flex min-h-[52px] items-center rounded-xl bg-zinc-800 px-5 text-base font-bold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700">
+              What does it pay?
+            </button>
+          </div>
+          <ul className="mt-5 grid gap-2 text-sm font-bold text-zinc-300 sm:grid-cols-3">
+            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> No license for most jobs</li>
+            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> Paid per job, by direct deposit</li>
+            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> Every tool has a $0 option</li>
+          </ul>
+          <p className="mt-4 flex items-center gap-2 text-sm font-bold text-zinc-400">
+            <Icon.Shield className="h-4 w-4 shrink-0 text-emerald-400" /> {ABOUT.tagline}
+          </p>
+        </section>
+
+        <div id="setup" className="scroll-mt-40">
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-black text-white">Your setup, in order</h2>
+              <p className="text-sm text-zinc-400">Each step sets up the next. Tap a step to open it.</p>
+            </div>
+            <label className="flex min-h-[44px] items-center gap-2 rounded-xl bg-zinc-900 px-3 ring-1 ring-zinc-800">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500">My state</span>
               <select value={state.region} onChange={(e) => setState((s) => ({ ...s, region: e.target.value }))} className="min-h-[40px] bg-transparent text-base font-bold text-zinc-100 focus:outline-none">
                 <option value="" className="bg-zinc-900">Select…</option>
                 {US_STATES.map((st) => <option key={st} value={st} className="bg-zinc-900">{st}</option>)}
               </select>
             </label>
-            {state.region && <p className="text-xs text-zinc-500">Check {state.region}'s rules on local business licenses and state estimated taxes.</p>}
           </div>
-          <p className="mt-3 flex items-center gap-2 text-sm font-bold text-zinc-300">
-            <Icon.Shield className="h-4 w-4 shrink-0 text-emerald-400" /> {ABOUT.tagline}
-          </p>
-          <p className="mt-3 text-xs leading-relaxed text-zinc-500">{LICENSE_NOTE}</p>
-        </section>
-
+        </div>
         <div className="space-y-3">
           {STEPS.map((step, i) => (
             <StepCard
@@ -839,10 +1128,17 @@ export default function App() {
 
         {doneCount === STEPS.length && (
           <div className="mt-6 rounded-2xl bg-emerald-500 p-5 text-zinc-950">
-            <p className="text-xl font-black">Your $0/month stack is live. 🚀</p>
-            <p className="mt-1 text-sm font-semibold">Pack your field kit, print your starter sheet, and watch your inbox for vendor approvals.</p>
+            <p className="text-xl font-black">You're set up. Now get approved.</p>
+            <p className="mt-1 text-sm font-semibold">Watch your inbox for approvals, pack your field kit, and run every offer through the job calculator below.</p>
           </div>
         )}
+
+        <p className="mt-4 text-xs leading-relaxed text-zinc-500">{LICENSE_NOTE}</p>
+
+        <div className="mt-8 space-y-6">
+          <PaySection />
+          <JobCalculator />
+        </div>
 
         <section className="mt-6 rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800" aria-labelledby="about-title">
           <div className="flex items-center gap-3">
@@ -886,6 +1182,7 @@ export default function App() {
               <p>Your checklist progress, notes, state and field kit are stored only in this browser (localStorage). They are never sent to us.</p>
               <p>If you submit your email, it is sent to our email provider only to deliver the starter sheet and tax-date reminders. You can unsubscribe at any time.</p>
               <p>We use Google Analytics, which sets cookies, to count visits and see which tool links get clicked. You can block it with your browser's privacy settings or an ad blocker, and the app works the same. We don't sell personal information.</p>
+              <p>Questions you type into Ask FieldOps are sent to an AI provider to generate an answer and are not stored by us. Don't type personal details like your SSN.</p>
               <p>Outbound links go to third-party sites with their own privacy policies.</p>
             </div>
           </details>
@@ -896,6 +1193,16 @@ export default function App() {
         </div>
       </footer>
 
+      {!askOpen && (
+        <button
+          onClick={() => { setAskOpen(true); track('Ask Open', { from: 'floating' }); }}
+          className="no-print fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 hidden sm:inline-flex min-h-[52px] items-center gap-2 rounded-full bg-emerald-500 px-5 font-black text-zinc-950 shadow-lg shadow-black/40 ring-1 ring-emerald-400 hover:bg-emerald-400"
+          aria-label="Ask FieldOps a question"
+        >
+          <Icon.Chat className="h-5 w-5" /> Ask a question
+        </button>
+      )}
+      <AskFieldOps open={askOpen} onClose={() => setAskOpen(false)} />
       <FieldKitDrawer open={kitOpen} onClose={() => setKitOpen(false)} kit={state.kit} setKit={(k) => setState((s) => ({ ...s, kit: k }))} />
       <PrintSheet state={state} />
     </div>

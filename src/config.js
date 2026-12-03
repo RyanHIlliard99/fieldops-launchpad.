@@ -15,7 +15,7 @@
 
 export const SITE = {
   name: 'FieldOps Launchpad',
-  tagline: 'The $0/month setup wizard for 1099 field inspectors.',
+  tagline: 'Get set up as a 1099 field inspector in 30 minutes. Free.',
   // IRS business standard mileage rate. 2026 = $0.725/mile (IRS Notice 2026-10).
   // Update every January: https://www.irs.gov/tax-professionals/standard-mileage-rates
   irsMileageRate: 0.725,
@@ -248,168 +248,168 @@ const deduction = Math.round(miles * SITE.irsMileageRate).toLocaleString('en-US'
 export const STEPS = [
   {
     id: 'ein',
-    title: 'Confirm or Get Your Free IRS EIN',
+    title: 'Get your free EIN',
     minutes: 3,
-    why: 'Most inspection networks want an Employer Identification Number on your W-9 instead of your SSN. It keeps your SSN off dozens of vendor portals — and it is 100% free from the IRS. Never pay a third-party "filing" site.',
+    why: 'Every inspection company makes you fill out a W-9. An EIN goes on it instead of your Social Security number, so your SSN isn\'t sitting in a dozen vendor databases. It\'s free from the IRS. Any site charging for it is a middleman.',
     picks: [
       {
         tool: 'irsEin',
-        why: 'The only official source. Apply as a Sole Proprietor, finish in one sitting (the session times out after 15 minutes idle), and download the CP 575 confirmation PDF immediately — that PDF is your proof for every vendor and bank in the next steps.',
+        why: 'The official IRS form. Choose "Sole Proprietor," finish in one sitting (it times out after 15 minutes idle), and download the CP 575 PDF the moment you get it. Banks and vendors will ask for it.',
       },
     ],
     alternatives: [
       {
-        name: 'Already have an EIN? Request Letter 147C',
-        detail: 'If you previously had a sole-proprietor EIN, call the IRS Business & Specialty Tax Line at 1-800-829-4933 and request a free Letter 147C verification before applying for a new one.',
+        name: 'Already had an EIN? Reuse it.',
+        detail: 'A sole proprietor gets one EIN and uses it for every business they run. Lost the number? Call the IRS Business & Specialty Tax Line and ask for Letter 147C. It\'s free.',
         phone: '1-800-829-4933',
       },
     ],
-    proTip: 'Save the CP 575 PDF to your phone AND cloud drive right now. You will upload it to your bank in the next step and to vendor portals at the end.',
+    proTip: 'Save the CP 575 PDF to your phone and your cloud drive right now. You\'ll upload it in the next step.',
   },
   {
     id: 'bank',
-    title: 'Open a $0/Month 1099 Business Bank Account',
+    title: 'Open a $0/month business bank account',
     minutes: 5,
-    why: 'Keep 1099 direct deposits and gas/supply write-offs separate from personal money, and automate quarterly tax savings so April never ambushes you.',
+    why: 'Inspection companies pay by direct deposit. Give that money its own account so your write-offs are clean and your tax money is set aside before you can spend it.',
     picks: [
       {
         tool: 'found',
-        why: 'Built for 1099 contractors: $0/month, no minimum balance, auto-sets aside a percentage of every payout into a Tax Pocket, and generates Schedule C reports. Open it with the EIN from Step 1.',
+        why: 'Built for 1099 workers. $0/month, no minimum balance, and it automatically moves a percentage of every deposit into a Tax Pocket. That\'s the single habit that keeps new contractors out of tax trouble.',
       },
     ],
     alternatives: ['bluevine', 'relay'],
     altNotes: {
-      bluevine: 'High APY on checking with qualifying activity, sub-accounts, free checkbooks. Pair with Wave (Step 6) for invoicing.',
-      relay: 'Create up to 20 checking accounts — e.g. Taxes, Vehicle/Fuel, Owner Pay — for a pure envelope system.',
+      bluevine: 'Pays interest on checking with qualifying activity. Pair it with Wave if you invoice clients directly.',
+      relay: 'Up to 20 separate accounts: Taxes, Gas, Owner Pay. Good if you like envelopes.',
     },
-    proTip: 'Set your Tax Pocket to 25–30% of every deposit to start (ask a tax pro for your exact number). Order the free debit card — you will link it to your mileage tracker two steps from now.',
+    proTip: 'Set your tax set-aside to 25–30% to start, then ask a tax pro for your real number. Order the debit card; you\'ll link it to your mileage tracker.',
   },
   {
     id: 'taxes',
-    title: 'Set Up Quarterly Estimated Tax Payments',
+    title: 'Set up quarterly tax payments',
     minutes: 4,
-    why: 'No one withholds tax from 1099 pay. If you expect to owe $1,000 or more for the year, the IRS expects you to pay four times a year. Missing those dates is the #1 way new contractors get hit with penalties. Your Tax Pocket from the last step is where this money comes from.',
+    why: 'Nobody withholds taxes from 1099 pay. If you\'ll owe $1,000 or more for the year, the IRS expects four payments, and missing them costs you penalties. Your Tax Pocket from the last step is where the money comes from.',
     widget: 'taxDates',
     picks: [
       {
         tool: 'irsDirectPay',
-        why: 'Free, no account to create. Pick "Estimated Tax" and "1040-ES", choose the tax year, and pay from your business account. Save the confirmation number in your notes below.',
+        why: 'Free, no account needed. Pick "Estimated Tax" → "1040-ES," pay from your business account, and save the confirmation number in your notes.',
       },
     ],
     alternatives: ['eftps', 'form1040es'],
     altNotes: {
-      eftps: 'Lets you schedule all four payments up to a year ahead, so you can set it and forget it. Enroll early: the PIN comes by mail.',
-      form1040es: 'The official worksheet for figuring how much to pay each quarter.',
+      eftps: 'Schedule all four payments up to a year ahead. Enroll early; the PIN comes by mail.',
+      form1040es: 'The IRS worksheet for figuring each payment.',
     },
-    proTip: 'Safe-harbor rule: you generally avoid the underpayment penalty if you pay at least 90% of this year\'s tax, or 100% of last year\'s (110% if last year\'s AGI was over $150,000). First year on 1099? A tax pro can set your number in one call. Your state may want estimated payments too.',
+    proTip: 'Safe harbor: you generally avoid the penalty by paying 90% of this year\'s tax, or 100% of last year\'s (110% if last year\'s AGI was over $150,000). Your state may want payments too.',
   },
   {
     id: 'mileage',
-    title: 'Set Up Unlimited Free GPS Mileage & Expense Tracking',
+    title: 'Track every mile, free',
     minutes: 3,
-    why: `At the ${SITE.irsMileageYear} IRS standard rate of $${SITE.irsMileageRate}/mile, ${miles.toLocaleString('en-US')} route miles is about $${deduction} you may be able to deduct from taxable income. Every untracked mile is money left on the table.`,
+    why: `Mileage is your biggest write-off. At the ${SITE.irsMileageYear} IRS rate of $${SITE.irsMileageRate}/mile, ${miles.toLocaleString('en-US')} route miles is about $${deduction} you may be able to deduct. Miles you don't log are money you give away. Turn tracking on before your first drive.`,
     picks: [
       {
         tool: 'stride',
-        why: 'Unlimited free GPS trips (no monthly cap like most competitors), receipt photo capture, toll/parking logging, and one-click IRS-ready CSV/PDF exports. Connect your new business card from the banking step right after opening it.',
+        why: 'Unlimited GPS trips with no monthly cap, receipt photos, toll and parking logs, and one-tap IRS-ready exports. Free. Most competitors cap you at 30–40 drives a month, which a route day burns through fast.',
       },
     ],
     alternatives: ['mileiq', 'everlance'],
     altNotes: {
-      mileiq: 'Best automatic background drive detection (swipe to classify). The 40-drive cap runs out fast on route days.',
-      everlance: 'Solid automatic tracking with unlimited manual trips once the 30 auto-drives are used.',
+      mileiq: 'Best automatic drive detection, but the free plan stops at 40 drives a month.',
+      everlance: 'Free auto-tracking for 30 drives a month, then manual entry.',
     },
-    proTip: 'Turn on "Always allow" location and disable battery optimization for the app so it never misses a drive. Export a CSV at the end of every month and drop it in a cloud folder.',
+    proTip: 'Set location to "Always allow" and turn off battery optimization for the app, or it will miss drives. Export a CSV at the end of every month.',
   },
   {
     id: 'route',
-    title: 'Install a Multi-Stop Route Optimizer',
+    title: 'Plan routes that pay',
     minutes: 3,
-    why: 'Google Maps caps you at 10 stops and does NOT reorder them into the fastest loop. Optimization turns scattered addresses into dense, high-hourly-rate corridors.',
+    why: 'You\'re paid per job, not per hour, so drive time is unpaid time. Google Maps won\'t reorder your stops. A route optimizer turns scattered addresses into one tight loop: more jobs per tank, more money per hour.',
     picks: [
       {
         tool: 'myway',
         label: 'Best Free Pick (Mobile)',
-        why: 'Optimizes up to 15 stops per route free with unlimited routes, then hands turn-by-turn navigation to Google Maps or Apple Maps. Every optimized drive gets logged automatically by Stride from the mileage step.',
+        why: 'Optimizes up to 15 stops per route for free, unlimited routes, and hands navigation to Google or Apple Maps.',
       },
     ],
     alternatives: ['mapquest', 'zeo', 'spoke'],
     altNotes: {
-      mapquest: 'Best for big batches: paste or upload a CSV of 26 addresses on a laptop/Chromebook the night before.',
+      mapquest: 'Free on a laptop, no account. Paste up to 26 addresses the night before and optimize.',
       zeo: 'Snap a photo of a work-order list and it reads the addresses for you.',
-      spoke: 'Polished driver UI, but the 10-stop free limit is tight for inspection days.',
+      spoke: 'Clean driver app, but 10 free stops is tight for inspection days.',
     },
-    proTip: 'Export your vendor work orders as a CSV of addresses, paste them into MapQuest (26 stops) or MyWay (15), optimize, then split into a morning and afternoon loop.',
+    proTip: 'Batch your jobs by area. Paste the day\'s addresses into the optimizer the night before and split them into a morning loop and an afternoon loop.',
   },
   {
     id: 'proof',
-    title: 'Install GPS Timestamp Camera & OCR Scanner',
+    title: 'Set up photo proof',
     minutes: 3,
-    why: 'Mortgage apps have built-in cameras, but commercial underwriting, bank photo checks, and your own backup proof need photos with burned-in GPS/timestamps — plus clean PDF scans of door hangers.',
+    why: 'When a vendor says a job wasn\'t done right, your photos decide whether you get paid. Date, time and GPS stamped on every photo, plus clean scans of door hangers, end the argument.',
     picks: [
       {
         tool: ['timestampAndroid', 'timestampIos'],
         label: 'Best Free Pick (Photo Proof)',
         name: 'Timestamp Camera Basic',
-        why: 'Burns exact date, time, GPS coordinates and street address onto the image corner — dispute-proof evidence you were on site.',
+        why: 'Burns the date, time, GPS coordinates and street address onto every photo.',
       },
       {
         tool: 'adobeScan',
-        label: 'Best Free Pick (OCR PDF Scanner)',
-        why: 'Free, watermark-free OCR scanning for door-hanger notices, W-9s and ID verifications.',
+        label: 'Best Free Pick (Scanner)',
+        why: 'Free, no watermark. Turns door hangers, W-9s and ID checks into clean PDFs.',
       },
     ],
     alternatives: ['notecam', 'msLens'],
     altNotes: {
-      notecam: 'Android-only GPS camera with customizable overlays.',
-      msLens: 'Microsoft\'s free scanner; saves straight to OneDrive.',
+      notecam: 'Android GPS camera with custom overlays.',
+      msLens: 'Free scanner that saves straight to OneDrive.',
     },
-    proTip: 'Set the timestamp camera to save to a dedicated album and auto-backup to the cloud. Test one photo in your driveway and confirm the address overlay is correct before your first job.',
+    proTip: 'Take one test photo in your driveway and confirm the address on the overlay is right before your first job.',
   },
   {
     id: 'insurance',
-    title: 'Check Insurance Before Your First Job',
+    title: 'Check insurance before your first job',
     minutes: 5,
-    why: 'Some networks ask for proof of general liability (GL) or errors & omissions (E&O) coverage before they send work, and a personal auto policy may not cover driving for business. This step can save you from buying coverage you don\'t need, or from driving uninsured.',
+    why: 'Some companies want proof of liability (GL) or errors & omissions (E&O) coverage before they send work. Your personal auto policy may not cover driving to paid jobs. Five minutes now avoids an uncovered accident later.',
     picks: [
       {
         badge: 'FREE FIRST MOVE',
         name: 'Ask before you buy',
-        freeTier: '$0 — two questions, two phone calls',
-        why: 'Before you buy anything: (1) check each vendor\'s requirements, since many fast-start platforms need no policy at all; (2) call your auto insurer and ask, "Am I covered while driving to paid inspections?" Get the answer in writing.',
+        freeTier: '$0: two questions, two phone calls',
+        why: '1) Check what each company you\'re applying to actually requires. Many fast-start companies require no policy. 2) Call your auto insurer: "Am I covered driving to paid inspections?" Get the answer in writing.',
       },
     ],
     alternatives: ['insureon', 'nextInsurance', 'biberk'],
     altNotes: {
-      insureon: 'Easiest way to compare: one application, quotes from several carriers. Paid coverage.',
-      nextInsurance: 'Fully online; download a certificate of insurance (COI) to upload to vendor portals the same day. Paid coverage.',
-      biberk: 'Writes GL and E&O for inspectors online. Paid coverage.',
+      insureon: 'One application, quotes from several insurers. Paid coverage.',
+      nextInsurance: 'Buy online and download your certificate (COI) the same day. Paid coverage.',
+      biberk: 'Liability and E&O for inspectors, online. Paid coverage.',
     },
-    proTip: 'When a vendor asks for a COI, it usually wants to be listed as "certificate holder". Most online insurers let you add that yourself for free in minutes.',
+    proTip: 'When a company asks for a COI, it usually wants to be listed as "certificate holder." Most online insurers let you add that yourself in minutes, free.',
   },
   {
     id: 'invoice',
-    title: 'Optional: Free Invoicing & Bookkeeping',
+    title: 'Invoicing (only if you bill clients directly)',
     minutes: 2,
     optional: true,
-    why: 'Most vendor portals pay by automatic ACH direct deposit, so skip this unless you take direct commercial clients or chose Bluevine over Found.',
+    why: 'Inspection companies pay you automatically, so most people skip this. You need it only if you take private or commercial clients.',
     picks: [
       {
         tool: 'wave',
-        why: '$0/month unlimited invoices, estimates and basic P&L tracking — the easiest way to bill a direct client professionally.',
+        why: '$0/month, unlimited invoices and estimates, basic profit-and-loss.',
       },
     ],
     alternatives: ['zohoInvoice'],
-    altNotes: { zohoInvoice: 'Generous free tier with clean invoice templates and client portal.' },
-    proTip: 'No direct clients yet? Check this step off and move on — you can come back later.',
+    altNotes: { zohoInvoice: 'Free for up to 500 invoices a year, with a client portal.' },
+    proTip: 'No direct clients yet? Check this off and move on.',
   },
   {
     id: 'vendors',
-    title: 'Apply to Vetted Inspection Vendor Portals',
+    title: 'Apply to the companies that hire',
     minutes: 1,
-    why: 'Your stack is ready. Apply to fast-start networks first (no ABC# needed upfront) to start earning, then layer in mortgage & occupancy networks for high-volume batching.',
+    why: 'This is where you get paid. Work volume varies by company and by county, and no single company keeps most inspectors busy, so apply to several today. Start with the fast-start companies; they don\'t need the Aspen Grove ABC# background check up front.',
     isDirectory: true,
-    proTip: 'Apply to 3–4 fast-start platforms on day one. Have your EIN letter, W-9, a clear photo ID, your new bank details, and any COI ready before you start.',
+    proTip: 'Have these open before you start: CP 575 (EIN), a W-9, a clear photo of your ID, your new bank account and routing numbers, and your COI if you have one. Applications go fast when everything is in one folder.',
   },
 ];
 
@@ -497,9 +497,63 @@ export const RED_FLAGS = [
   'Charges a "recruiter", "training", or "activation" fee. Real networks may require a background check through a named screening company, but nobody legit is paid by gift card or app transfer.',
   'Recruits you by text, WhatsApp, or Telegram, or from an email domain that doesn\'t match the company\'s website.',
   'Promises guaranteed high pay before you\'ve done a single job.',
+  'Before doing work for a company you don\'t know, search its name plus "never paid" and check its BBB page. Non-payment is the most common complaint in this industry.',
 ];
 
 export const LICENSE_NOTE = 'The inspections here (occupancy checks, insurance photo surveys, property condition reports) are not licensed home inspections. Some states license home inspectors separately, so check your state\'s rules if you plan to offer full home inspections.';
+
+// ---------------------------------------------------------------------------
+// PAY REALITY — real, sourced numbers only. Update the `asOf` dates when you
+// refresh them. Never add a number without a source link.
+// ---------------------------------------------------------------------------
+export const PAY_REALITY = {
+  headline: 'What it actually pays',
+  intro: 'You\'re paid a flat rate per job, not by the hour. Your real hourly rate depends on how many jobs you stack per drive. That\'s why routing and mileage tracking come first.',
+  items: [
+    {
+      label: 'Occupancy checks (mortgage)',
+      value: '$25–$35/hr equivalent',
+      detail: 'FAR Inspections job postings say efficient contractors typically earn this, paid per inspection.',
+      source: 'ZipRecruiter listing, 2026',
+      url: 'https://www.ziprecruiter.com/Jobs/Occupancy-Inspector/3',
+    },
+    {
+      label: 'Insurance exterior reports',
+      value: '$52–$63 per report',
+      detail: 'One insurance inspection firm\'s posting: about an hour per report, with travel pay beyond 30 miles.',
+      source: 'ZipRecruiter listing, 2026',
+      url: 'https://www.ziprecruiter.com/Jobs/Freelance-Insurance-Field-Inspector/2',
+    },
+    {
+      label: 'Independent field inspector, U.S. average',
+      value: '$25.18/hr',
+      detail: 'National average across independent field inspector listings.',
+      source: 'ZipRecruiter salary data, Jun 2026',
+      url: 'https://www.ziprecruiter.com/Jobs/Independent-Field-Inspector',
+    },
+  ],
+  catch: 'The catch: you pay your own gas and car costs, rural routes mean long drives between jobs, and some companies pay slowly or not at all. Run every offer through the calculator below before you accept it.',
+};
+
+// Calculator defaults ("Is this job worth it?")
+export const CALC_DEFAULTS = { pay: 25, miles: 20, minutes: 30 };
+
+// ---------------------------------------------------------------------------
+// ASK FIELDOPS — the AI helper. These instant answers are used when AI is off
+// (or unreachable), and they also ground the AI. Keep answers short and true.
+// ---------------------------------------------------------------------------
+export const ASK_FAQ = [
+  { q: 'Do I need a license to be a field inspector?', keys: ['license', 'licensed', 'certification', 'certified', 'certificate', 'training'], a: 'For occupancy checks and insurance photo inspections, usually not. Many postings say no license is required. Full home inspections are different and are licensed in some states, so check your state if you want to do those.' },
+  { q: 'How much does it pay?', keys: ['pay', 'paid', 'money', 'earn', 'make', 'income', 'rate', 'hour', 'salary'], a: 'Per job, not per hour. FAR Inspections postings say efficient contractors earn about $25–$35/hr equivalent on occupancy checks, and one insurance firm lists $52–$63 per exterior report (about an hour each). Use the "Is this job worth it?" calculator to check any offer after gas and drive time.' },
+  { q: 'Do I really need an EIN?', keys: ['ein', 'ssn', 'social security', 'tax id', 'w-9', 'w9'], a: 'It isn\'t legally required for a sole proprietor with no employees, but it keeps your Social Security number off every vendor\'s W-9. It\'s free from the IRS in about 5 minutes. Already have one from another business? Reuse it; sole proprietors get one.' },
+  { q: 'Which companies should I apply to first?', keys: ['apply', 'company', 'companies', 'vendor', 'vendors', 'start', 'first', 'hire', 'hiring', 'jobs', 'work'], a: 'Start with the Fast-Start companies in Step 9 (TrendSource, JMI Reports, Seek Now, Mueller Reports). They don\'t need the Aspen Grove ABC# background check up front. Apply to several, since volume varies by company and county.' },
+  { q: 'What is an Aspen Grove ABC#?', keys: ['abc', 'aspen', 'grove', 'shieldid', 'background'], a: 'A background-check ID many mortgage inspection companies use. Once one company sponsors your check, the same ABC# works with Safeguard, MCS, NFR and MSI, so you don\'t pay for duplicate checks.' },
+  { q: 'How do taxes work on 1099 pay?', keys: ['tax', 'taxes', 'quarterly', 'irs', 'estimated', '1099', 'penalty', 'withhold'], a: 'Nothing is withheld. If you\'ll owe $1,000+ for the year, the IRS expects four estimated payments (Step 3 shows the next due date and adds them all to your calendar). Set aside 25–30% of each deposit to start and ask a tax pro for your real number.' },
+  { q: 'Can I write off my mileage?', keys: ['mileage', 'miles', 'gas', 'deduct', 'deduction', 'write off', 'writeoff', 'car'], a: `Business miles can be deducted at the IRS standard rate, $${SITE.irsMileageRate}/mile for ${SITE.irsMileageYear}. Log every drive with a free tracker like Stride (Step 4). Untracked miles are a lost deduction.` },
+  { q: 'Do I need insurance?', keys: ['insurance', 'insured', 'liability', 'e&o', 'coi', 'gl'], a: 'Depends on the company. Many fast-start companies require none, and some want liability or E&O plus a certificate (COI). Also ask your auto insurer whether you\'re covered driving to paid jobs. Step 7 walks through it.' },
+  { q: 'Is this a scam?', keys: ['scam', 'legit', 'real', 'fake', 'fraud', 'trust', 'never paid'], a: 'The work is real, but scams exist. Walk away from anyone who asks you to deposit a check and send money back, charges a "training" or "activation" fee, or recruits by text or Telegram. Search a company\'s name plus "never paid" before you work for it.' },
+  { q: 'What gear do I need?', keys: ['gear', 'equipment', 'kit', 'tools', 'need', 'buy', 'camera'], a: 'Your phone (with a car mount and fast charger) does most of it. Add a clipboard, a 25-ft tape or laser measurer, a flashlight, and a printer for door hangers. A roof camera pole is optional and unlocks roof jobs. Open "Field Kit" in the menu.' },
+];
 
 // ---------------------------------------------------------------------------
 // FIELD KIT — Day-1 physical gear checklist
