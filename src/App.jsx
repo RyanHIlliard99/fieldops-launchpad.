@@ -300,7 +300,7 @@ function PickBox({ pick }) {
   return (
     <div className="relative overflow-hidden rounded-xl bg-emerald-500/[0.07] p-4 ring-1 ring-emerald-500/40">
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="rounded bg-emerald-500 px-2 py-0.5 font-mono text-[11px] font-black tracking-wider text-zinc-950">{pick.badge || 'BEST $0 PICK'}</span>
+        <span className="rounded bg-emerald-500 px-2 py-0.5 font-mono text-[11px] font-black tracking-wider text-zinc-950">{pick.badge || "RYAN'S $0 PICK"}</span>
         {pick.label && <span className="text-xs font-semibold uppercase tracking-wide text-emerald-300/80">{pick.label.replace('Best Free Pick ', '')}</span>}
         <Verified when={tools[0]?.verified} />
       </div>
@@ -324,7 +324,7 @@ function AltDrawer({ step }) {
   const [open, setOpen] = useState(false);
   if (!step.alternatives?.length) return null;
   const items = step.alternatives.map((a) => (typeof a === 'string' ? { ...TOOLS_CONFIG[a], note: step.altNotes?.[a] } : a));
-  const label = step.id === 'insurance' ? 'Compare Quotes (Paid Coverage)' : 'Free & Reviewed Alternatives';
+  const label = step.id === 'insurance' ? 'Compare quotes (paid coverage)' : "Other options, if mine doesn't fit you";
   return (
     <div className="rounded-xl ring-1 ring-zinc-800">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-left text-sm font-bold text-zinc-200 hover:bg-zinc-900">

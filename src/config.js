@@ -49,9 +49,9 @@ export const EMAIL_CAPTURE = {
 // Who built this — shown in the About card. Keep it true; edit freely.
 export const ABOUT = {
   name: 'Ryan Hilliard',
-  tagline: 'Built by Ryan, a former field inspector',
-  role: 'Former field inspector',
-  body: "I'm Ryan. I did field inspections before I moved into consulting with other companies. This site is the setup I'd hand a friend who asked me how to get started: every tool in the right order, the companies that hire, and the stuff people usually learn the hard way. It's free. Some of the tool links pay me a small referral if you sign up, at no cost to you. That's how it stays free. Welcome to the team.",
+  tagline: 'Built by Ryan: former field inspector, property management background',
+  role: 'Former field inspector · Property management',
+  body: "I'm Ryan. I've done field inspections and worked in property management, and these days I consult with other companies. This site is the setup I'd hand a friend who asked me how to get started: every tool in the right order, the companies that hire, and the stuff people usually learn the hard way. It's free. Some of the tool links pay me a small referral if you sign up, at no cost to you. That's how it stays free. Welcome to the team.",
 };
 
 // ---------------------------------------------------------------------------
