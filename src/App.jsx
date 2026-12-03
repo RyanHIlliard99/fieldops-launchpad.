@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   SITE, TOOLS_CONFIG, STEPS, VENDORS, VENDOR_FILTERS, FIELD_KIT, US_STATES,
-  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE, ABOUT, PAY_REALITY, CALC_DEFAULTS, ASK_FAQ,
+  EMAIL_CAPTURE, RED_FLAGS, LICENSE_NOTE, ABOUT, PAY_REALITY, CALC_DEFAULTS, ASK_FAQ, JOB_INTRO,
 } from './config.js';
 import { track } from './analytics.js';
 
@@ -158,6 +158,7 @@ const HeaderBtn = ({ children, className = '', ...rest }) => (
 // Sticky header / progress dashboard
 // ---------------------------------------------------------------------------
 const NAV_LINKS = [
+  { href: '#job', label: 'The job' },
   { href: '#setup', label: 'Setup steps' },
   { href: '#pay', label: 'What it pays' },
   { href: '#calc', label: 'Job calculator' },
@@ -563,6 +564,81 @@ function StepCard({ step, index, done, skipped, open, onToggleOpen, onToggleDone
           </div>
         </div>
       )}
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// What the job is (for people who've never heard of it)
+// ---------------------------------------------------------------------------
+function JobIntro({ onStart }) {
+  return (
+    <section id="job" className="mb-10 scroll-mt-40 space-y-4" aria-labelledby="job-title">
+      <div>
+        <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">{JOB_INTRO.eyebrow}</p>
+        <h2 id="job-title" className="mt-1 text-2xl font-black text-white sm:text-3xl">{JOB_INTRO.headline}</h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-zinc-300">{JOB_INTRO.oneLiner}</p>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        {JOB_INTRO.types.map((t) => (
+          <div key={t.title} className="rounded-xl bg-zinc-900 p-4 ring-1 ring-zinc-800">
+            <h3 className="font-black text-white">{t.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-zinc-400">{t.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800">
+        <h3 className="text-lg font-black text-white">A typical day</h3>
+        <ol className="mt-3 space-y-2">
+          {JOB_INTRO.day.map((d, i) => (
+            <li key={d} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500 font-mono text-xs font-black text-zinc-950">{i + 1}</span>
+              <span className="pt-0.5">{d}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div>
+        <h3 className="text-lg font-black text-white">Why people do it</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {JOB_INTRO.perks.map((p) => (
+            <div key={p.title} className="flex gap-3 rounded-xl bg-zinc-900 p-4 ring-1 ring-zinc-800">
+              <Icon.Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+              <div>
+                <p className="font-black text-white">{p.title}</p>
+                <p className="mt-0.5 text-sm leading-relaxed text-zinc-400">{p.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <p className="rounded-xl bg-emerald-500/[0.07] p-4 text-sm font-semibold leading-relaxed text-zinc-200 ring-1 ring-emerald-500/30">{JOB_INTRO.fitYes}</p>
+        <p className="rounded-xl bg-amber-400/[0.07] p-4 text-sm font-semibold leading-relaxed text-zinc-200 ring-1 ring-amber-400/30">{JOB_INTRO.fitNo}</p>
+      </div>
+
+      <div className="rounded-2xl bg-zinc-900 p-5 ring-1 ring-emerald-500/30">
+        <h3 className="text-lg font-black text-white">{JOB_INTRO.careerTitle}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-300">{JOB_INTRO.career}</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {JOB_INTRO.careerPaths.map((c) => (
+            <li key={c} className="rounded-full bg-zinc-950 px-3 py-1.5 text-xs font-bold text-zinc-200 ring-1 ring-zinc-700">{c}</li>
+          ))}
+        </ul>
+        <div className="mt-4 rounded-xl bg-zinc-950 p-4 ring-1 ring-zinc-800">
+          <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Example résumé line after a few months</p>
+          <p className="mt-1 text-sm italic leading-relaxed text-zinc-300">"{JOB_INTRO.resumeLine}"</p>
+          <p className="mt-2 text-xs text-zinc-500">Use your real numbers. Keep a running count of your completed jobs, and your mileage tracker logs them too.</p>
+        </div>
+      </div>
+
+      <button onClick={onStart} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-black text-zinc-950 hover:bg-emerald-400 sm:w-auto">
+        Sounds good. Set me up <Icon.Send className="h-5 w-5" />
+      </button>
     </section>
   );
 }
@@ -1004,7 +1080,7 @@ export default function App() {
   useEffect(() => {
     const h = window.location.hash.slice(1);
     if (h === 'ask') setAskOpen(true);
-    else if (['setup', 'pay', 'calc', 'companies'].includes(h)) setTimeout(() => navigate(h), 150);
+    else if (['job', 'setup', 'pay', 'calc', 'companies'].includes(h)) setTimeout(() => navigate(h), 150);
   }, []);
 
   const navigate = (id) => {
@@ -1072,14 +1148,14 @@ export default function App() {
             Get set up as a 1099 field inspector in <span className="text-emerald-400">30 minutes.</span>
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-300">
-            The exact free tools, in the right order, then the companies that hire. No course. No $27 guide. No monthly software.
+            Get paid to drive to properties, take photos and fill out a short checklist on your phone, on your own schedule. This site gives you the exact free tools, in the right order, then the companies that hire. No course. No $27 guide. No monthly software.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button onClick={() => navigate('setup')} className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-black text-zinc-950 hover:bg-emerald-400">
               Start step 1 <Icon.Send className="h-5 w-5" />
             </button>
-            <button onClick={() => navigate('pay')} className="inline-flex min-h-[52px] items-center rounded-xl bg-zinc-800 px-5 text-base font-bold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700">
-              What does it pay?
+            <button onClick={() => navigate('job')} className="inline-flex min-h-[52px] items-center rounded-xl bg-zinc-800 px-5 text-base font-bold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700">
+              What is this job?
             </button>
           </div>
           <ul className="mt-5 grid gap-2 text-sm font-bold text-zinc-300 sm:grid-cols-3">
@@ -1091,6 +1167,8 @@ export default function App() {
             <Icon.Shield className="h-4 w-4 shrink-0 text-emerald-400" /> {ABOUT.tagline}
           </p>
         </section>
+
+        <JobIntro onStart={() => navigate('setup')} />
 
         <div id="setup" className="scroll-mt-40">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">

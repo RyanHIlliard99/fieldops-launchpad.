@@ -503,6 +503,48 @@ export const RED_FLAGS = [
 export const LICENSE_NOTE = 'The inspections here (occupancy checks, insurance photo surveys, property condition reports) are not licensed home inspections. Some states license home inspectors separately, so check your state\'s rules if you plan to offer full home inspections.';
 
 // ---------------------------------------------------------------------------
+// THE JOB — explains field inspection to people who've never heard of it.
+// ---------------------------------------------------------------------------
+export const JOB_INTRO = {
+  eyebrow: 'Never heard of this job? Start here.',
+  headline: 'What a field inspector actually does',
+  oneLiner: 'Banks, insurance companies and property managers need eyes on properties they can\'t visit themselves. You drive to the address, take photos, answer a short checklist on your phone, and submit it. Then you get paid for that job. That\'s it.',
+  types: [
+    { title: 'Occupancy checks', body: 'For mortgage companies: is someone living at this house, and what shape is it in? Quick exterior photos, sometimes a door hanger.' },
+    { title: 'Insurance surveys', body: 'For insurers: photos of every side of a home or building, the roof, and a few measurements so they can write the policy.' },
+    { title: 'Property condition', body: 'Document damage, vacancy or repairs on homes and commercial buildings for lenders and property managers.' },
+    { title: 'Retail & business audits', body: 'Visit a store or business to confirm it exists, photograph displays, or check a location for a client.' },
+  ],
+  day: [
+    'Open the company apps and accept jobs near you.',
+    'Put the addresses in a route planner so you drive one loop.',
+    'At each stop: photos, a quick checklist on your phone.',
+    'Submit from your car. Most jobs need no paperwork at home.',
+    'Get paid per completed job by direct deposit.',
+  ],
+  perks: [
+    { title: 'Pick your own hours', body: 'Take jobs when it works for you: mornings, weekends, around another job.' },
+    { title: 'No boss over your shoulder', body: 'You work alone, outdoors, on your own route.' },
+    { title: 'Almost free to start', body: 'You need a phone and a car. Every tool on this site has a $0 option.' },
+    { title: 'Side income or full-time', body: 'Start with a few jobs a week. Add companies when you want more.' },
+    { title: 'No degree or license for most jobs', body: 'Occupancy and insurance photo work usually needs a background check, not a credential.' },
+    { title: 'Real tax write-offs', body: 'Business miles, your phone and supplies can lower your taxes as a 1099 contractor.' },
+  ],
+  fitYes: 'Good fit if you like driving, notice details, work well alone, and want flexible income.',
+  fitNo: 'Not a fit if you need guaranteed hours or a steady paycheck. Volume depends on your area and how many companies you join.',
+  careerTitle: 'It builds a résumé for bigger work',
+  career: 'Every inspection is documented experience: assessing property condition, photo evidence, written reports, hard deadlines, and running your own business. That experience is a natural first step toward roles like these:',
+  careerPaths: [
+    'Insurance claims adjuster (state license)',
+    'Licensed home inspector',
+    'Commercial & loss-control inspections',
+    'Construction draw inspections',
+    'Property management & preservation',
+  ],
+  resumeLine: 'Completed 150+ residential and insurance property inspections as an independent contractor for national inspection networks; documented property condition with GPS-verified photos and submitted reports on deadline.',
+};
+
+// ---------------------------------------------------------------------------
 // PAY REALITY — real, sourced numbers only. Update the `asOf` dates when you
 // refresh them. Never add a number without a source link.
 // ---------------------------------------------------------------------------
@@ -543,6 +585,8 @@ export const CALC_DEFAULTS = { pay: 25, miles: 20, minutes: 30 };
 // (or unreachable), and they also ground the AI. Keep answers short and true.
 // ---------------------------------------------------------------------------
 export const ASK_FAQ = [
+  { q: 'What does a field inspector do?', keys: ['inspector do', 'inspectors do', 'what is a field', 'what is this job', 'what is the job', 'do all day', 'consist', 'involve', 'day like', 'typical day'], a: 'You drive to properties for banks, insurers and property managers, take photos, answer a short checklist on your phone, and submit it. You get paid per completed job. Common types: occupancy checks, insurance exterior surveys, property condition reports, and retail audits.' },
+  { q: 'Can this lead to a bigger career?', keys: ['career', 'resume', 'résumé', 'future', 'grow', 'next step', 'adjuster', 'experience', 'bigger'], a: 'Yes. It\'s documented experience in property condition, photo evidence, reports and deadlines. Common next steps include insurance claims adjuster (needs a state license), licensed home inspector, commercial or loss-control inspections, and construction draw inspections. Track your job count so you can put it on your résumé.' },
   { q: 'Do I need a license to be a field inspector?', keys: ['license', 'licensed', 'certification', 'certified', 'certificate', 'training'], a: 'For occupancy checks and insurance photo inspections, usually not. Many postings say no license is required. Full home inspections are different and are licensed in some states, so check your state if you want to do those.' },
   { q: 'How much does it pay?', keys: ['pay', 'paid', 'money', 'earn', 'make', 'income', 'rate', 'hour', 'salary'], a: 'Per job, not per hour. FAR Inspections postings say efficient contractors earn about $25–$35/hr equivalent on occupancy checks, and one insurance firm lists $52–$63 per exterior report (about an hour each). Use the "Is this job worth it?" calculator to check any offer after gas and drive time.' },
   { q: 'Do I really need an EIN?', keys: ['ein', 'ssn', 'social security', 'tax id', 'w-9', 'w9'], a: 'It isn\'t legally required for a sole proprietor with no employees, but it keeps your Social Security number off every vendor\'s W-9. It\'s free from the IRS in about 5 minutes. Already have one from another business? Reuse it; sole proprietors get one.' },
