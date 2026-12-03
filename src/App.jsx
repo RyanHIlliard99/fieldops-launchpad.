@@ -163,6 +163,7 @@ const NAV_LINKS = [
   { href: '#pay', label: 'What it pays' },
   { href: '#calc', label: 'Job calculator' },
   { href: '#companies', label: 'Companies hiring' },
+  { href: '#about', label: "Ryan's story" },
   { href: '/compare', label: 'DIY vs. this' },
   { href: '/starter-sheet.pdf', label: 'Starter sheet (PDF)', external: true },
 ];
@@ -1083,7 +1084,7 @@ export default function App() {
   useEffect(() => {
     const h = window.location.hash.slice(1);
     if (h === 'ask') setAskOpen(true);
-    else if (['job', 'setup', 'pay', 'calc', 'companies'].includes(h)) setTimeout(() => navigate(h), 150);
+    else if (['job', 'setup', 'pay', 'calc', 'companies', 'about'].includes(h)) setTimeout(() => navigate(h), 150);
   }, []);
 
   const navigate = (id) => {
@@ -1221,17 +1222,32 @@ export default function App() {
           <JobCalculator />
         </div>
 
-        <section className="mt-6 rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800" aria-labelledby="about-title">
+        <section id="about" className="mt-6 overflow-hidden rounded-2xl bg-zinc-900 ring-1 ring-zinc-800" aria-labelledby="about-title">
+          {ABOUT.photo && (
+            <img src={ABOUT.photo} alt={ABOUT.photoAlt} width="1000" height="709" loading="lazy" className="h-56 w-full object-cover object-[70%_30%] sm:h-72" />
+          )}
+          <div className="p-5">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-black text-zinc-950" aria-hidden="true">
-              {ABOUT.name.split(' ').map((w) => w[0]).join('')}
-            </span>
+            {!ABOUT.photo && (
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-500 font-black text-zinc-950" aria-hidden="true">
+                {ABOUT.name.split(' ').map((w) => w[0]).join('')}
+              </span>
+            )}
             <div>
               <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Who built this</p>
               <h2 id="about-title" className="font-black text-white">{ABOUT.name} · {ABOUT.role}</h2>
             </div>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-300">{ABOUT.body}</p>
+          {ABOUT.story && (
+            <div className="mt-4 rounded-xl bg-zinc-950/60 p-4 ring-1 ring-zinc-800">
+              <h3 className="font-black text-amber-400">{ABOUT.storyTitle}</h3>
+              <div className="mt-2 space-y-3 text-sm leading-relaxed text-zinc-200">
+                {ABOUT.story.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+            </div>
+          )}
+          <p className="mt-4 text-sm leading-relaxed text-zinc-300">{ABOUT.body}</p>
+          </div>
         </section>
 
         <EmailCapture region={state.region} />

@@ -51,6 +51,18 @@ export const ABOUT = {
   name: 'Ryan Hilliard',
   tagline: 'Built by Ryan: former field inspector, property management background',
   role: 'Former field inspector · Property management',
+  photo: '/ryan.jpg',
+  photoAlt: 'Ryan Hilliard',
+  storyTitle: 'My first house paid $40. Here\'s how that went.',
+  story: [
+    "My first house as a field inspector paid $40. It was 13 miles away, gas was $5.66 a gallon, and it was hot. I did the math at the pump and didn't love it. Didn't matter. I wanted that first house under my belt.",
+    "I pull up, get out, start shooting. Front, sides, roof line, all of it. Feeling like a pro.",
+    "Then I look down at the curb. The paint where the house number used to be? Gone. Faded to nothing. I'd been taking pictures of the wrong house.",
+    "So I find the right one and start over. Sweating. Annoyed. Then I scroll through my camera roll and my stomach drops. No timestamps. Not one photo proves when I was there. At least I caught it myself before I sent anything in.",
+    "$5.66 gas. Heat. Wrong house. No timestamps. Day one was going downhill before I even got out of the car.",
+    "Looking back? Of course it was hard. It was my first house. And honestly, figuring it out myself made me better at it. That's how you grow.",
+    "But there's a difference between learning the job and learning dumb stuff the expensive way. Nobody should burn gas at $5.66 a gallon to find out they needed a free camera app. That's why I built this. Ten steps, about 30 minutes. You still learn the job. You just skip my first day.",
+  ],
   body: "I'm Ryan. I've done field inspections and worked in property management, and these days I consult with other companies. This site is the setup I'd hand a friend who asked me how to get started: every tool in the right order, the companies that hire, and the stuff people usually learn the hard way. It's free. Some of the tool links pay me a small referral if you sign up, at no cost to you. That's how it stays free. Welcome to the team.",
 };
 
