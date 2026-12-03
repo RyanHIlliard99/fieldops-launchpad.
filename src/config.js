@@ -114,12 +114,6 @@ export const TOOLS_CONFIG = {
     freeTier: 'Free up to 40 drives/month (~$7.50–$8.99/mo for unlimited)',
     verified: '',
   },
-  everlance: {
-    name: 'Everlance',
-    url: 'https://www.everlance.com/', // AFFILIATE_URL_HERE
-    freeTier: 'Auto-tracking free up to 30 drives/month + unlimited manual trips',
-    verified: '',
-  },
 
   // --- Step 4: Routing -------------------------------------------------------
   myway: {
@@ -138,12 +132,6 @@ export const TOOLS_CONFIG = {
     name: 'Zeo Route Planner',
     url: 'https://zeorouteplanner.com/', // AFFILIATE_URL_HERE
     freeTier: 'Free for up to 12 routes/month; OCR manifest scan + voice entry',
-    verified: '',
-  },
-  spoke: {
-    name: 'Spoke Route Planner (formerly Circuit)',
-    url: 'https://spoke.com/route-planner', // AFFILIATE_URL_HERE
-    freeTier: 'Free up to 10 stops per route',
     verified: '',
   },
 
@@ -315,10 +303,9 @@ export const STEPS = [
         why: 'Unlimited GPS tracking, free, no monthly cap. Most of the others cut you off at 30 or 40 drives a month, and a busy week eats that fast.',
       },
     ],
-    alternatives: ['mileiq', 'everlance'],
+    alternatives: ['mileiq'],
     altNotes: {
       mileiq: 'Great automatic detection. The free plan stops at 40 drives a month.',
-      everlance: 'Tracks 30 drives a month automatically, then you\'re typing them in by hand.',
     },
     proTip: 'Set location to "Always" and turn off battery saver for the app, or it\'ll quietly miss drives. Export your log at the end of every month.',
   },
@@ -334,11 +321,10 @@ export const STEPS = [
         why: 'Free for up to 15 stops a route, as many routes as you want, and it hands the turn-by-turn off to Google or Apple Maps.',
       },
     ],
-    alternatives: ['mapquest', 'zeo', 'spoke'],
+    alternatives: ['mapquest', 'zeo'],
     altNotes: {
       mapquest: 'Free on a laptop, no account. Paste in up to 26 addresses the night before.',
       zeo: 'Take a picture of a work-order list and it reads the addresses for you.',
-      spoke: 'Nice app, but 10 free stops runs out quick on an inspection day.',
     },
     proTip: 'Do it the night before. Paste in tomorrow\'s addresses, optimize, and split it into a morning loop and an afternoon loop.',
   },
@@ -389,8 +375,16 @@ export const STEPS = [
     proTip: 'When a company asks for a COI, they usually want to be listed as the "certificate holder." Most online insurers let you add that yourself in a few minutes.',
   },
   {
+    id: 'vendors',
+    title: 'Apply to the companies that hire',
+    minutes: 1,
+    why: 'This is the payoff. Work volume changes by company and by county, and one company rarely keeps you busy on its own, so apply to several today. Start with the fast-start ones. They don\'t make you get the Aspen Grove background check first.',
+    isDirectory: true,
+    proTip: 'Make one folder before you start: your EIN letter, a W-9, a clear photo of your ID, your bank account and routing numbers, and your COI if you have one. Then the applications fly.',
+  },
+  {
     id: 'invoice',
-    title: 'Invoicing (skip this unless you bill people directly)',
+    title: 'Later: invoicing (only if you bill people directly)',
     minutes: 2,
     optional: true,
     why: 'The inspection companies pay you automatically, so most people never need this. It\'s here for the day you start picking up your own clients.',
@@ -404,14 +398,6 @@ export const STEPS = [
     altNotes: { zohoInvoice: 'Free for up to 500 invoices a year.' },
     proTip: 'No direct clients yet? Check it off and keep moving.',
   },
-  {
-    id: 'vendors',
-    title: 'Apply to the companies that hire',
-    minutes: 1,
-    why: 'This is the payoff. Work volume changes by company and by county, and one company rarely keeps you busy on its own, so apply to several today. Start with the fast-start ones. They don\'t make you get the Aspen Grove background check first.',
-    isDirectory: true,
-    proTip: 'Make one folder before you start: your EIN letter, a W-9, a clear photo of your ID, your bank account and routing numbers, and your COI if you have one. Then the applications fly.',
-  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -419,12 +405,27 @@ export const STEPS = [
 // ---------------------------------------------------------------------------
 export const VENDOR_FILTERS = [
   { id: 'all', label: 'All Platforms' },
+  { id: 'app', label: 'Start this week (apps)' },
   { id: 'fast', label: 'Fast-Start (No ABC# Needed)' },
   { id: 'insurance', label: 'Insurance & Commercial' },
   { id: 'mortgage', label: 'Mortgage & Occupancy' },
 ];
 
 export const VENDORS = [
+  {
+    name: 'WeGoLook',
+    workType: 'On-demand property, vehicle and claims inspections ("Looks") you accept in an app. Owned by Crawford & Company.',
+    requirement: '18+ and a background check',
+    tags: ['app', 'fast', 'insurance'],
+    url: 'https://onboarding.wegolook.com/', // AFFILIATE_URL_HERE
+  },
+  {
+    name: 'iVueit',
+    workType: 'Quick photo-and-survey jobs ("Vues") at properties near you, including occupancy checks. Claim them in the app.',
+    requirement: 'Smartphone + PayPal; some jobs need a background check',
+    tags: ['app', 'fast'],
+    url: 'https://ivueit.com/', // AFFILIATE_URL_HERE
+  },
   {
     name: 'TrendSource',
     workType: 'Retail audits, commercial site inspections, I-9 verifications',
@@ -452,6 +453,13 @@ export const VENDORS = [
     requirement: 'EIN + W-9',
     tags: ['fast', 'insurance'],
     url: 'https://www2.muellerreports.com/open-interviews/', // AFFILIATE_URL_HERE
+  },
+  {
+    name: 'Information Providers (IPI)',
+    workType: 'Insurance underwriting surveys of homes and commercial buildings in 32 states. Experience helps but isn\'t required.',
+    requirement: 'Online application + background check',
+    tags: ['fast', 'insurance'],
+    url: 'https://www.informationproviders.com/Home/ApplicationContractor', // AFFILIATE_URL_HERE
   },
   {
     name: 'Safeguard Properties',
@@ -498,7 +506,7 @@ export const RED_FLAGS = [
   'Charges a "recruiter", "training", or "activation" fee. Real networks may require a background check through a named screening company, but nobody legit is paid by gift card or app transfer.',
   'Recruits you by text, WhatsApp, or Telegram, or from an email domain that doesn\'t match the company\'s website.',
   'Promises guaranteed high pay before you\'ve done a single job.',
-  'Before doing work for a company you don\'t know, search its name plus "never paid" and check its BBB page. Non-payment is the most common complaint in this industry.',
+  'Before doing work for a company you don\'t know, search its name plus "never paid" and check its BBB page. Non-payment is one of the most common complaints you\'ll see in reviews.',
 ];
 
 export const LICENSE_NOTE = 'The inspections here (occupancy checks, insurance photo surveys, property condition reports) are not licensed home inspections. Some states license home inspectors separately, so check your state\'s rules if you plan to offer full home inspections.';
@@ -596,7 +604,8 @@ export const ASK_FAQ = [
   { q: 'Do I need a license to be a field inspector?', keys: ['license', 'licensed', 'certification', 'certified', 'certificate', 'training'], a: 'For occupancy checks and insurance photo inspections, usually not. Many postings say no license is required. Full home inspections are different and are licensed in some states, so check your state if you want to do those.' },
   { q: 'How much does it pay?', keys: ['pay', 'paid', 'money', 'earn', 'make', 'income', 'rate', 'hour', 'salary'], a: 'Per job, not per hour. FAR Inspections postings say efficient contractors earn about $25–$35/hr equivalent on occupancy checks, and one insurance firm lists $52–$63 per exterior report (about an hour each). Use the "Is this job worth it?" calculator to check any offer after gas and drive time.' },
   { q: 'Do I really need an EIN?', keys: ['ein', 'ssn', 'social security', 'tax id', 'w-9', 'w9'], a: 'It isn\'t legally required for a sole proprietor with no employees, but it keeps your Social Security number off every vendor\'s W-9. It\'s free from the IRS in about 5 minutes. Already have one from another business? Reuse it; sole proprietors get one.' },
-  { q: 'Which companies should I apply to first?', keys: ['apply', 'company', 'companies', 'vendor', 'vendors', 'start', 'first', 'hire', 'hiring', 'jobs', 'work'], a: 'Start with the Fast-Start companies in Step 9 (TrendSource, JMI Reports, Seek Now, Mueller Reports). They don\'t need the Aspen Grove ABC# background check up front. Apply to several, since volume varies by company and county.' },
+  { q: 'Which companies should I apply to first?', keys: ['apply', 'company', 'companies', 'vendor', 'vendors', 'start', 'first', 'hire', 'hiring', 'jobs', 'work'], a: 'Two moves at once. Download WeGoLook and iVueit so you can earn this week, then apply to the fast-start companies (TrendSource, JMI Reports, Seek Now, Mueller Reports, IPI). None of them need the Aspen Grove ABC# up front. Apply to several, since volume varies by company and county. It\'s all in the "Apply to the companies that hire" step.' },
+  { q: 'Can I start making money this week?', keys: ['this week', 'today', 'right now', 'fast', 'quick', 'asap', 'start earning', 'immediately'], a: 'Probably. App-based companies like WeGoLook and iVueit let you claim jobs near you once you\'re approved, often within days. Sign up for those while you wait on approvals from the bigger inspection companies, which can take longer.' },
   { q: 'What is an Aspen Grove ABC#?', keys: ['abc', 'aspen', 'grove', 'shieldid', 'background'], a: 'A background-check ID many mortgage inspection companies use. Once one company sponsors your check, the same ABC# works with Safeguard, MCS, NFR and MSI, so you don\'t pay for duplicate checks.' },
   { q: 'How do taxes work on 1099 pay?', keys: ['tax', 'taxes', 'quarterly', 'irs', 'estimated', '1099', 'penalty', 'withhold'], a: 'Nothing is withheld. If you\'ll owe $1,000+ for the year, the IRS expects four estimated payments (Step 3 shows the next due date and adds them all to your calendar). Set aside 25–30% of each deposit to start and ask a tax pro for your real number.' },
   { q: 'Can I write off my mileage?', keys: ['mileage', 'miles', 'gas', 'deduct', 'deduction', 'write off', 'writeoff', 'car'], a: `Business miles can be deducted at the IRS standard rate, $${SITE.irsMileageRate}/mile for ${SITE.irsMileageYear}. Log every drive with a free tracker like Stride (Step 4). Untracked miles are a lost deduction.` },

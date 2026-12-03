@@ -1039,7 +1039,7 @@ function PrintSheet({ state }) {
         </tbody>
       </table>
       <p className="mt-1.5"><strong>Next estimated tax dates:</strong> {taxDates.map((d) => `${d.label}: ${d.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}<span className="hidden sm:inline">, {d.date.getFullYear()}</span>`).join('  ·  ')}</p>
-      <h2 className="mt-2 text-sm font-black">{STEPS.length}. Vendor Portals</h2>
+      <h2 className="mt-2 text-sm font-black">Companies hiring</h2>
       <table className="w-full border-collapse">
         <tbody>
           {VENDORS.map((v) => (
