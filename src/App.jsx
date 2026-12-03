@@ -741,10 +741,13 @@ function JobCalculator() {
 // answers instantly from ASK_FAQ.
 // ---------------------------------------------------------------------------
 function localAnswer(question) {
-  const q = question.toLowerCase();
+  const q = question.toLowerCase().trim();
+  const exact = ASK_FAQ.find((f) => f.q.toLowerCase() === q);
+  if (exact) return exact.a;
+  // Longer (more specific) matching phrases count for more.
   let best = null; let score = 0;
   for (const f of ASK_FAQ) {
-    const s = f.keys.reduce((n, k) => n + (q.includes(k) ? (k.length > 4 ? 2 : 1) : 0), 0);
+    const s = f.keys.reduce((n, k) => n + (q.includes(k) ? k.length : 0), 0);
     if (s > score) { score = s; best = f; }
   }
   return best
@@ -1014,7 +1017,7 @@ function PrintSheet({ state }) {
     <div className="print-only text-[10px] leading-snug text-black">
       <div className="flex items-end justify-between border-b-2 border-black pb-1">
         <div>
-          <h1 className="text-lg font-black">FieldOps Launchpad: $0/Month Starter Sheet</h1>
+          <p className="text-lg font-black">FieldOps Launchpad: $0/Month Starter Sheet</p>
           <p>1099 field inspector setup reference{state.region ? ` · Working state: ${state.region}` : ''}</p>
         </div>
         <p className="text-right">Printed {new Date().toLocaleDateString()}</p>

@@ -59,11 +59,12 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 
 export default async (req, context) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
-  if (Netlify.env.get('ASK_AI_ENABLED') !== 'true') return json({ error: 'AI is off' }, 503);
+  // AI switched off: reply cleanly so the site uses its instant answers.
+  if (Netlify.env.get('ASK_AI_ENABLED') !== 'true') return json({ answer: '', ai: false });
 
   const apiKey = Netlify.env.get('ANTHROPIC_API_KEY');
   const baseUrl = (Netlify.env.get('ANTHROPIC_BASE_URL') || 'https://api.anthropic.com').replace(/\/$/, '');
-  if (!apiKey) return json({ error: 'AI not configured' }, 503);
+  if (!apiKey) return json({ answer: '', ai: false });
 
   // Best-effort rate limit per visitor IP.
   const ip = context?.ip || 'unknown';
