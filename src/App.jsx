@@ -544,7 +544,7 @@ function StepCard({ step, index, done, skipped, open, onToggleOpen, onToggleDone
       {open && (
         <div className="space-y-4 border-t border-zinc-800 p-4 sm:p-5">
           <p className="text-sm leading-relaxed text-zinc-300">
-            <span className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Why this step{index > 0 ? ' comes now' : ' comes first'} → </span>
+            <span className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Why it matters → </span>
             {step.why}
           </p>
           {step.widget === 'taxDates' && <TaxDates region={region} />}
@@ -555,7 +555,7 @@ function StepCard({ step, index, done, skipped, open, onToggleOpen, onToggleDone
           <NotesField id={step.id} value={note} onChange={onNote} />
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <BigCheckbox checked={done} onChange={onToggleDone} label={done ? 'Step complete' : 'Mark Step Complete'} />
+            <BigCheckbox checked={done} onChange={onToggleDone} label={done ? 'Done' : 'Done. Next step'} />
             {!done && !step.isDirectory && (
               <button onClick={onSkip} className="min-h-[48px] rounded-xl px-4 text-sm font-bold text-zinc-400 ring-1 ring-zinc-800 hover:text-zinc-200 hover:ring-zinc-600">
                 I already have this
@@ -590,7 +590,7 @@ function JobIntro({ onStart }) {
       </div>
 
       <div className="rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800">
-        <h3 className="text-lg font-black text-white">A typical day</h3>
+        <h3 className="text-lg font-black text-white">{JOB_INTRO.dayTitle}</h3>
         <ol className="mt-3 space-y-2">
           {JOB_INTRO.day.map((d, i) => (
             <li key={d} className="flex gap-3 text-sm leading-relaxed text-zinc-300">
@@ -602,7 +602,7 @@ function JobIntro({ onStart }) {
       </div>
 
       <div>
-        <h3 className="text-lg font-black text-white">Why people do it</h3>
+        <h3 className="text-lg font-black text-white">{JOB_INTRO.perksTitle}</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {JOB_INTRO.perks.map((p) => (
             <div key={p.title} className="flex gap-3 rounded-xl bg-zinc-900 p-4 ring-1 ring-zinc-800">
@@ -630,14 +630,14 @@ function JobIntro({ onStart }) {
           ))}
         </ul>
         <div className="mt-4 rounded-xl bg-zinc-950 p-4 ring-1 ring-zinc-800">
-          <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Example résumé line after a few months</p>
+          <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">{JOB_INTRO.resumeLabel}</p>
           <p className="mt-1 text-sm italic leading-relaxed text-zinc-300">"{JOB_INTRO.resumeLine}"</p>
-          <p className="mt-2 text-xs text-zinc-500">Use your real numbers. Keep a running count of your completed jobs, and your mileage tracker logs them too.</p>
+          <p className="mt-2 text-xs text-zinc-500">{JOB_INTRO.resumeNote}</p>
         </div>
       </div>
 
       <button onClick={onStart} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-black text-zinc-950 hover:bg-emerald-400 sm:w-auto">
-        Sounds good. Set me up <Icon.Send className="h-5 w-5" />
+        {JOB_INTRO.cta} <Icon.Send className="h-5 w-5" />
       </button>
     </section>
   );
@@ -649,7 +649,7 @@ function JobIntro({ onStart }) {
 function PaySection() {
   return (
     <section id="pay" className="scroll-mt-40 rounded-2xl bg-zinc-900 p-5 ring-1 ring-zinc-800" aria-labelledby="pay-title">
-      <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">Real numbers, with sources</p>
+      <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">Real numbers. Sources included.</p>
       <h2 id="pay-title" className="mt-1 text-2xl font-black text-white">{PAY_REALITY.headline}</h2>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">{PAY_REALITY.intro}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -684,10 +684,10 @@ function JobCalculator() {
   const hours = num(minutes) / 60;
   const hourly = hours > 0 ? net / hours : 0;
   const verdict =
-    net <= 0 ? { t: 'Losing money', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'After car costs, this job pays nothing. Pass, or only take it if it\'s already on your route.' }
-    : hourly >= num(target) ? { t: 'Worth it', c: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/40', d: 'Clears your target rate. Take it, and stack nearby jobs to do even better.' }
-    : hourly >= num(target) * 0.6 ? { t: 'Borderline', c: 'bg-amber-400/15 text-amber-300 ring-amber-400/40', d: 'Only worth it if you batch it with other jobs in the same area.' }
-    : { t: 'Pass', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'Well under your target. Skip it unless it\'s on the way to better-paying work.' };
+    net <= 0 ? { t: 'Losing money', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'You\'d be paying them to work. Pass, unless it\'s already on your route.' }
+    : hourly >= num(target) ? { t: 'Worth it', c: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/40', d: 'Take it. Then look for jobs next door and stack them.' }
+    : hourly >= num(target) * 0.6 ? { t: 'Borderline', c: 'bg-amber-400/15 text-amber-300 ring-amber-400/40', d: 'Only if you can batch it with other jobs in the same area.' }
+    : { t: 'Pass', c: 'bg-red-500/15 text-red-300 ring-red-500/40', d: 'Hard pass, unless it\'s on the way to something better.' };
 
   const field = (label, value, set, suffix, step = 1, prefix = '') => (
     <label className="block">
@@ -705,7 +705,7 @@ function JobCalculator() {
     <section id="calc" className="scroll-mt-40 rounded-2xl bg-zinc-900 p-5 ring-1 ring-emerald-500/30" aria-labelledby="calc-title">
       <p className="font-mono text-[11px] font-black uppercase tracking-wider text-emerald-300">Free tool</p>
       <h2 id="calc-title" className="mt-1 text-2xl font-black text-white">Is this job worth it?</h2>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-400">Enter any offer. We subtract your real car cost (the IRS rate covers gas, wear and insurance) and show what you actually make per hour.</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">Somebody offers you $20 for a job 15 miles away. Sounds fine, right? Maybe. Plug it in. This takes out your real car cost (the IRS rate covers gas, wear and insurance) and tells you what you actually made per hour.</p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {field('Pay for the job', pay, setPay, '', 1, '$')}
         {field('Extra miles (round trip)', miles, setMiles, 'mi')}
@@ -728,7 +728,7 @@ function JobCalculator() {
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <ExtLink href={TOOLS_CONFIG.stride.url} trackName="Stride (calculator)">Log these miles free with Stride</ExtLink>
+        <ExtLink href={TOOLS_CONFIG.stride.url} trackName="Stride (calculator)">Track these miles free with Stride</ExtLink>
         <ExtLink href={TOOLS_CONFIG.myway.url} variant="ghost" trackName="MyWay (calculator)">Cut drive time with MyWay</ExtLink>
       </div>
       <p className="mt-3 text-xs text-zinc-500">Estimate only. Car cost uses the {SITE.irsMileageYear} IRS standard mileage rate. Your real costs vary.</p>
@@ -749,11 +749,11 @@ function localAnswer(question) {
   }
   return best
     ? best.a
-    : "I don't have a quick answer for that one. Try a question about pay, licenses, EINs, taxes, mileage, insurance, which companies to apply to, or scams. Or work through the setup steps on this page.";
+    : "Good question, and I don't have a quick answer for that one. Try me on pay, licenses, EINs, taxes, mileage, insurance, which companies to apply to, or scams. Or just start the setup steps on this page and you'll pick it up as you go.";
 }
 
 function AskFieldOps({ open, onClose }) {
-  const [msgs, setMsgs] = useState([{ role: 'assistant', content: "Hey, I'm the FieldOps helper. Ask me anything about getting started as a 1099 field inspector: pay, taxes, which companies to apply to, gear, scams." }]);
+  const [msgs, setMsgs] = useState([{ role: 'assistant', content: "Hey, it's the FieldOps helper. Ask me anything about getting started: what it pays, taxes, which companies to apply to, what gear you need, how to spot a scam. No question is too basic." }]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const listRef = React.useRef(null);
@@ -1145,23 +1145,23 @@ export default function App() {
             FREE · NO SIGN-UP · ~{TOTAL_MINUTES} MIN
           </span>
           <h1 className="mt-3 text-[2rem] font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
-            Get set up as a 1099 field inspector in <span className="text-emerald-400">30 minutes.</span>
+            Get paid to drive around and take pictures of <span className="text-emerald-400">houses.</span>
           </h1>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-300">
-            Get paid to drive to properties, take photos and fill out a short checklist on your phone, on your own schedule. This site gives you the exact free tools, in the right order, then the companies that hire. No course. No $27 guide. No monthly software.
+            That's the job. Banks and insurance companies need someone to go look at a property, and that someone can be you. I'll get you set up in about 30 minutes, for free, then point you at the companies that hire. No course. No $27 guide. Just the setup, in order, from a guy who's done the job.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <button onClick={() => navigate('setup')} className="inline-flex min-h-[52px] items-center gap-2 rounded-xl bg-emerald-500 px-5 text-base font-black text-zinc-950 hover:bg-emerald-400">
-              Start step 1 <Icon.Send className="h-5 w-5" />
+              Get me set up <Icon.Send className="h-5 w-5" />
             </button>
             <button onClick={() => navigate('job')} className="inline-flex min-h-[52px] items-center rounded-xl bg-zinc-800 px-5 text-base font-bold text-zinc-100 ring-1 ring-zinc-700 hover:bg-zinc-700">
-              What is this job?
+              Wait, what's the job?
             </button>
           </div>
           <ul className="mt-5 grid gap-2 text-sm font-bold text-zinc-300 sm:grid-cols-3">
             <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> No license for most jobs</li>
-            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> Paid per job, by direct deposit</li>
-            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> Every tool has a $0 option</li>
+            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> Paid per job, straight to your bank</li>
+            <li className="flex items-center gap-2"><Icon.Check className="h-4 w-4 shrink-0 text-emerald-400" /> $0 to get set up</li>
           </ul>
           <p className="mt-4 flex items-center gap-2 text-sm font-bold text-zinc-400">
             <Icon.Shield className="h-4 w-4 shrink-0 text-emerald-400" /> {ABOUT.tagline}
@@ -1174,7 +1174,7 @@ export default function App() {
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="text-2xl font-black text-white">Your setup, in order</h2>
-              <p className="text-sm text-zinc-400">Each step sets up the next. Tap a step to open it.</p>
+              <p className="text-sm text-zinc-400">Do them in this order. Each one sets up the next.</p>
             </div>
             <label className="flex min-h-[44px] items-center gap-2 rounded-xl bg-zinc-900 px-3 ring-1 ring-zinc-800">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500">My state</span>
@@ -1206,8 +1206,8 @@ export default function App() {
 
         {doneCount === STEPS.length && (
           <div className="mt-6 rounded-2xl bg-emerald-500 p-5 text-zinc-950">
-            <p className="text-xl font-black">You're set up. Now get approved.</p>
-            <p className="mt-1 text-sm font-semibold">Watch your inbox for approvals, pack your field kit, and run every offer through the job calculator below.</p>
+            <p className="text-xl font-black">You're set up. Now go get approved.</p>
+            <p className="mt-1 text-sm font-semibold">Keep an eye on your inbox, pack the field kit, and run every offer through the calculator before you say yes. Proud of you.</p>
           </div>
         )}
 
@@ -1225,7 +1225,7 @@ export default function App() {
             </span>
             <div>
               <p className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-500">Who built this</p>
-              <h2 id="about-title" className="font-black text-white">{ABOUT.name} · {ABOUT.tagline.replace('Built by a ', '')}</h2>
+              <h2 id="about-title" className="font-black text-white">{ABOUT.name} · {ABOUT.role}</h2>
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-zinc-300">{ABOUT.body}</p>

@@ -41,16 +41,17 @@ export const EMAIL_CAPTURE = {
   // Fallback: Formspree (signups arrive in your Gmail). Used only if kitFormId is ''.
   formspreeId: 'xzerlyze', // FieldOps Starter Sheet form → ryanhilliard99@gmail.com
   endpoint: '', // optional: any other JSON POST endpoint
-  headline: 'Get your free starter sheet + tax-date reminders',
-  pitch: 'Your $0 stack on one printable page, plus a heads-up email before each IRS estimated-tax due date. No spam, unsubscribe anytime.',
+  headline: 'Get the cheat sheet, plus a heads-up before taxes are due',
+  pitch: 'Everything on this site on one printable page. Then a short email a few days before each quarterly tax deadline, because the IRS will not remind you, and the penalty is no fun. No spam. Unsubscribe whenever.',
   starterSheetUrl: '/starter-sheet.pdf',
 };
 
 // Who built this — shown in the About card. Keep it true; edit freely.
 export const ABOUT = {
   name: 'Ryan Hilliard',
-  tagline: 'Built by a former field inspector',
-  body: "I'm Ryan. I worked as a field inspector before moving into consulting with other companies. I built FieldOps Launchpad to put the whole setup in one free checklist, in the right order: EIN, banking, quarterly taxes, mileage, insurance, and the vendor networks, so new inspectors can spend their time getting work instead of researching tools.",
+  tagline: 'Built by Ryan, a former field inspector',
+  role: 'Former field inspector',
+  body: "I'm Ryan. I did field inspections before I moved into consulting with other companies. This site is the setup I'd hand a friend who asked me how to get started: every tool in the right order, the companies that hire, and the stuff people usually learn the hard way. It's free. Some of the tool links pay me a small referral if you sign up, at no cost to you. That's how it stays free. Welcome to the team.",
 };
 
 // ---------------------------------------------------------------------------
@@ -104,7 +105,7 @@ export const TOOLS_CONFIG = {
   stride: {
     name: 'Stride',
     url: 'https://www.stridehealth.com/tax', // AFFILIATE_URL_HERE
-    freeTier: '100% free — unlimited GPS trips, receipts, IRS-ready exports',
+    freeTier: '100% free. Unlimited GPS trips, receipts, IRS-ready exports',
     verified: '',
   },
   mileiq: {
@@ -130,7 +131,7 @@ export const TOOLS_CONFIG = {
   mapquest: {
     name: 'MapQuest Route Planner',
     url: 'https://www.mapquest.com/routeplanner', // AFFILIATE_URL_HERE
-    freeTier: 'Free web planner, no account — optimizes up to 26 stops',
+    freeTier: 'Free web planner, no account. Optimizes up to 26 stops',
     verified: '',
   },
   zeo: {
@@ -150,13 +151,13 @@ export const TOOLS_CONFIG = {
   timestampAndroid: {
     name: 'Timestamp Camera Basic (Android)',
     url: 'https://play.google.com/store/apps/details?id=com.jeyluta.timestampcamerafree', // AFFILIATE_URL_HERE
-    freeTier: 'Free — burns date, time, GPS & address onto the photo',
+    freeTier: 'Free. Stamps date, time, GPS & address on the photo',
     verified: '',
   },
   timestampIos: {
     name: 'Timestamp Camera Basic (iOS)',
     url: 'https://apps.apple.com/us/app/timestamp-camera-basic/id840110184', // AFFILIATE_URL_HERE
-    freeTier: 'Free — burns date, time, GPS & address onto the photo',
+    freeTier: 'Free. Stamps date, time, GPS & address on the photo',
     verified: '',
   },
   adobeScan: {
@@ -182,7 +183,7 @@ export const TOOLS_CONFIG = {
   wave: {
     name: 'Wave Starter Plan',
     url: 'https://www.waveapps.com/', // AFFILIATE_URL_HERE
-    freeTier: '$0/month — unlimited invoices, estimates, basic P&L',
+    freeTier: '$0/month. Unlimited invoices, estimates, basic P&L',
     verified: '',
   },
   zohoInvoice: {
@@ -196,7 +197,7 @@ export const TOOLS_CONFIG = {
   irsDirectPay: {
     name: 'IRS Direct Pay',
     url: 'https://www.irs.gov/payments/direct-pay-with-bank-account', // official — not an affiliate slot
-    freeTier: 'Free, no registration — pays straight from your bank account',
+    freeTier: 'Free, no account. Pays straight from your bank',
     verified: '',
   },
   eftps: {
@@ -216,7 +217,7 @@ export const TOOLS_CONFIG = {
   insureon: {
     name: 'Insureon',
     url: 'https://www.insureon.com/small-business-insurance/professional-liability/independent-contractors', // AFFILIATE_URL_HERE
-    freeTier: 'Free quotes — compares several insurers in one form',
+    freeTier: 'Free quotes from several insurers, one form',
     verified: '',
   },
   nextInsurance: {
@@ -248,168 +249,168 @@ const deduction = Math.round(miles * SITE.irsMileageRate).toLocaleString('en-US'
 export const STEPS = [
   {
     id: 'ein',
-    title: 'Get your free EIN',
+    title: 'Get your free EIN (and keep your SSN to yourself)',
     minutes: 3,
-    why: 'Every inspection company makes you fill out a W-9. An EIN goes on it instead of your Social Security number, so your SSN isn\'t sitting in a dozen vendor databases. It\'s free from the IRS. Any site charging for it is a middleman.',
+    why: 'Every company you apply to wants a W-9. You can put your Social Security number on all of them, or you can get a free EIN from the IRS and keep your SSN out of a dozen databases. Takes about five minutes. If a website wants money for this, close the tab.',
     picks: [
       {
         tool: 'irsEin',
-        why: 'The official IRS form. Choose "Sole Proprietor," finish in one sitting (it times out after 15 minutes idle), and download the CP 575 PDF the moment you get it. Banks and vendors will ask for it.',
+        why: 'This is the actual IRS. Pick "Sole Proprietor," do it in one sitting because it times out after 15 minutes, and download the confirmation PDF (CP 575) the second you see it.',
       },
     ],
     alternatives: [
       {
-        name: 'Already had an EIN? Reuse it.',
-        detail: 'A sole proprietor gets one EIN and uses it for every business they run. Lost the number? Call the IRS Business & Specialty Tax Line and ask for Letter 147C. It\'s free.',
+        name: 'Already have one? Use it.',
+        detail: 'Sole proprietors get one EIN, period. Lost the number? Call the IRS business line and ask for Letter 147C. It\'s free. Bring patience for the hold music.',
         phone: '1-800-829-4933',
       },
     ],
-    proTip: 'Save the CP 575 PDF to your phone and your cloud drive right now. You\'ll upload it in the next step.',
+    proTip: 'Save that PDF to your phone and your cloud drive. You\'ll need it in about two minutes.',
   },
   {
     id: 'bank',
-    title: 'Open a $0/month business bank account',
+    title: 'Open a business bank account that costs $0',
     minutes: 5,
-    why: 'Inspection companies pay by direct deposit. Give that money its own account so your write-offs are clean and your tax money is set aside before you can spend it.',
+    why: 'Companies pay you by direct deposit. Give that money its own home, so your taxes and write-offs don\'t turn into a shoebox of guesswork come April.',
     picks: [
       {
         tool: 'found',
-        why: 'Built for 1099 workers. $0/month, no minimum balance, and it automatically moves a percentage of every deposit into a Tax Pocket. That\'s the single habit that keeps new contractors out of tax trouble.',
+        why: 'Made for 1099 people. No monthly fee, no minimum, and it skims a percentage off every deposit into a Tax Pocket before you can spend it. Future you will be grateful.',
       },
     ],
     alternatives: ['bluevine', 'relay'],
     altNotes: {
-      bluevine: 'Pays interest on checking with qualifying activity. Pair it with Wave if you invoice clients directly.',
-      relay: 'Up to 20 separate accounts: Taxes, Gas, Owner Pay. Good if you like envelopes.',
+      bluevine: 'Pays interest on checking if you hit their activity rules. Pairs well with Wave if you send invoices.',
+      relay: 'Up to 20 separate accounts. Taxes, Gas, Pay Yourself. For people who like envelopes.',
     },
-    proTip: 'Set your tax set-aside to 25–30% to start, then ask a tax pro for your real number. Order the debit card; you\'ll link it to your mileage tracker.',
+    proTip: 'Start the tax skim at 25 to 30% and ask a tax pro for your real number. Order the debit card. You\'ll hook it up to your mileage app in a minute.',
   },
   {
     id: 'taxes',
-    title: 'Set up quarterly tax payments',
+    title: 'Set up quarterly taxes (the boring step that saves you)',
     minutes: 4,
-    why: 'Nobody withholds taxes from 1099 pay. If you\'ll owe $1,000 or more for the year, the IRS expects four payments, and missing them costs you penalties. Your Tax Pocket from the last step is where the money comes from.',
+    why: 'Here\'s what nobody tells new contractors: no one is taking taxes out of your pay anymore. If you\'ll owe $1,000 or more for the year, the IRS wants four payments, and they charge a penalty if you skip them. Good news: your Tax Pocket already has the money.',
     widget: 'taxDates',
     picks: [
       {
         tool: 'irsDirectPay',
-        why: 'Free, no account needed. Pick "Estimated Tax" → "1040-ES," pay from your business account, and save the confirmation number in your notes.',
+        why: 'Free, no account to create. Choose "Estimated Tax," then "1040-ES," pay from your business account, and drop the confirmation number in your notes below.',
       },
     ],
     alternatives: ['eftps', 'form1040es'],
     altNotes: {
-      eftps: 'Schedule all four payments up to a year ahead. Enroll early; the PIN comes by mail.',
-      form1040es: 'The IRS worksheet for figuring each payment.',
+      eftps: 'Schedule all four payments a year ahead and stop thinking about it. Sign up early; the PIN comes in the mail.',
+      form1040es: 'The IRS worksheet for figuring out each payment.',
     },
-    proTip: 'Safe harbor: you generally avoid the penalty by paying 90% of this year\'s tax, or 100% of last year\'s (110% if last year\'s AGI was over $150,000). Your state may want payments too.',
+    proTip: 'The safe-harbor rule: you generally dodge the penalty if you pay 90% of this year\'s tax, or 100% of last year\'s (110% if last year\'s AGI was over $150,000). Your state might want its own payments too.',
   },
   {
     id: 'mileage',
-    title: 'Track every mile, free',
+    title: 'Track every mile (it\'s your biggest write-off)',
     minutes: 3,
-    why: `Mileage is your biggest write-off. At the ${SITE.irsMileageYear} IRS rate of $${SITE.irsMileageRate}/mile, ${miles.toLocaleString('en-US')} route miles is about $${deduction} you may be able to deduct. Miles you don't log are money you give away. Turn tracking on before your first drive.`,
+    why: `At the ${SITE.irsMileageYear} IRS rate of $${SITE.irsMileageRate} a mile, ${miles.toLocaleString('en-US')} miles is about $${deduction} you may be able to deduct. Every mile you forget to log is money you handed back. Turn tracking on before your first drive, not after.`,
     picks: [
       {
         tool: 'stride',
-        why: 'Unlimited GPS trips with no monthly cap, receipt photos, toll and parking logs, and one-tap IRS-ready exports. Free. Most competitors cap you at 30–40 drives a month, which a route day burns through fast.',
+        why: 'Unlimited GPS tracking, free, no monthly cap. Most of the others cut you off at 30 or 40 drives a month, and a busy week eats that fast.',
       },
     ],
     alternatives: ['mileiq', 'everlance'],
     altNotes: {
-      mileiq: 'Best automatic drive detection, but the free plan stops at 40 drives a month.',
-      everlance: 'Free auto-tracking for 30 drives a month, then manual entry.',
+      mileiq: 'Great automatic detection. The free plan stops at 40 drives a month.',
+      everlance: 'Tracks 30 drives a month automatically, then you\'re typing them in by hand.',
     },
-    proTip: 'Set location to "Always allow" and turn off battery optimization for the app, or it will miss drives. Export a CSV at the end of every month.',
+    proTip: 'Set location to "Always" and turn off battery saver for the app, or it\'ll quietly miss drives. Export your log at the end of every month.',
   },
   {
     id: 'route',
     title: 'Plan routes that pay',
     minutes: 3,
-    why: 'You\'re paid per job, not per hour, so drive time is unpaid time. Google Maps won\'t reorder your stops. A route optimizer turns scattered addresses into one tight loop: more jobs per tank, more money per hour.',
+    why: 'You get paid per job, not per hour, so every minute of driving is free work. Google Maps won\'t reorder your stops. A route planner will, and that\'s how you fit more jobs into one tank of gas.',
     picks: [
       {
         tool: 'myway',
         label: 'Best Free Pick (Mobile)',
-        why: 'Optimizes up to 15 stops per route for free, unlimited routes, and hands navigation to Google or Apple Maps.',
+        why: 'Free for up to 15 stops a route, as many routes as you want, and it hands the turn-by-turn off to Google or Apple Maps.',
       },
     ],
     alternatives: ['mapquest', 'zeo', 'spoke'],
     altNotes: {
-      mapquest: 'Free on a laptop, no account. Paste up to 26 addresses the night before and optimize.',
-      zeo: 'Snap a photo of a work-order list and it reads the addresses for you.',
-      spoke: 'Clean driver app, but 10 free stops is tight for inspection days.',
+      mapquest: 'Free on a laptop, no account. Paste in up to 26 addresses the night before.',
+      zeo: 'Take a picture of a work-order list and it reads the addresses for you.',
+      spoke: 'Nice app, but 10 free stops runs out quick on an inspection day.',
     },
-    proTip: 'Batch your jobs by area. Paste the day\'s addresses into the optimizer the night before and split them into a morning loop and an afternoon loop.',
+    proTip: 'Do it the night before. Paste in tomorrow\'s addresses, optimize, and split it into a morning loop and an afternoon loop.',
   },
   {
     id: 'proof',
-    title: 'Set up photo proof',
+    title: 'Set up photo proof (it protects your pay)',
     minutes: 3,
-    why: 'When a vendor says a job wasn\'t done right, your photos decide whether you get paid. Date, time and GPS stamped on every photo, plus clean scans of door hangers, end the argument.',
+    why: 'Sooner or later a company will say a job wasn\'t done right. Photos stamped with the date, time and GPS end that conversation fast, and you get paid.',
     picks: [
       {
         tool: ['timestampAndroid', 'timestampIos'],
         label: 'Best Free Pick (Photo Proof)',
         name: 'Timestamp Camera Basic',
-        why: 'Burns the date, time, GPS coordinates and street address onto every photo.',
+        why: 'Stamps the date, time, coordinates and street address right onto every photo.',
       },
       {
         tool: 'adobeScan',
         label: 'Best Free Pick (Scanner)',
-        why: 'Free, no watermark. Turns door hangers, W-9s and ID checks into clean PDFs.',
+        why: 'Free, no watermark. Door hangers, W-9s and IDs turn into clean PDFs.',
       },
     ],
     alternatives: ['notecam', 'msLens'],
     altNotes: {
-      notecam: 'Android GPS camera with custom overlays.',
+      notecam: 'Android GPS camera you can customize.',
       msLens: 'Free scanner that saves straight to OneDrive.',
     },
-    proTip: 'Take one test photo in your driveway and confirm the address on the overlay is right before your first job.',
+    proTip: 'Take a test photo in your driveway and make sure the address on it is right before your first job.',
   },
   {
     id: 'insurance',
     title: 'Check insurance before your first job',
     minutes: 5,
-    why: 'Some companies want proof of liability (GL) or errors & omissions (E&O) coverage before they send work. Your personal auto policy may not cover driving to paid jobs. Five minutes now avoids an uncovered accident later.',
+    why: 'Some companies want proof of liability or E&O coverage before they send you work. And your personal car insurance might not cover driving to paid jobs. Five minutes of questions now beats finding out after a fender bender.',
     picks: [
       {
         badge: 'FREE FIRST MOVE',
-        name: 'Ask before you buy',
-        freeTier: '$0: two questions, two phone calls',
-        why: '1) Check what each company you\'re applying to actually requires. Many fast-start companies require no policy. 2) Call your auto insurer: "Am I covered driving to paid inspections?" Get the answer in writing.',
+        name: 'Ask before you buy anything',
+        freeTier: '$0. Two questions.',
+        why: 'One: check what the companies you\'re applying to actually require. Plenty of fast-start companies don\'t require a policy at all. Two: call your car insurance and ask, "Am I covered driving to paid inspections?" Get the answer in writing.',
       },
     ],
     alternatives: ['insureon', 'nextInsurance', 'biberk'],
     altNotes: {
-      insureon: 'One application, quotes from several insurers. Paid coverage.',
+      insureon: 'Fill out one form, get quotes from several insurers. Paid coverage.',
       nextInsurance: 'Buy online and download your certificate (COI) the same day. Paid coverage.',
-      biberk: 'Liability and E&O for inspectors, online. Paid coverage.',
+      biberk: 'Liability and E&O for inspectors, all online. Paid coverage.',
     },
-    proTip: 'When a company asks for a COI, it usually wants to be listed as "certificate holder." Most online insurers let you add that yourself in minutes, free.',
+    proTip: 'When a company asks for a COI, they usually want to be listed as the "certificate holder." Most online insurers let you add that yourself in a few minutes.',
   },
   {
     id: 'invoice',
-    title: 'Invoicing (only if you bill clients directly)',
+    title: 'Invoicing (skip this unless you bill people directly)',
     minutes: 2,
     optional: true,
-    why: 'Inspection companies pay you automatically, so most people skip this. You need it only if you take private or commercial clients.',
+    why: 'The inspection companies pay you automatically, so most people never need this. It\'s here for the day you start picking up your own clients.',
     picks: [
       {
         tool: 'wave',
-        why: '$0/month, unlimited invoices and estimates, basic profit-and-loss.',
+        why: 'Free invoices and estimates, as many as you want, plus a basic profit-and-loss.',
       },
     ],
     alternatives: ['zohoInvoice'],
-    altNotes: { zohoInvoice: 'Free for up to 500 invoices a year, with a client portal.' },
-    proTip: 'No direct clients yet? Check this off and move on.',
+    altNotes: { zohoInvoice: 'Free for up to 500 invoices a year.' },
+    proTip: 'No direct clients yet? Check it off and keep moving.',
   },
   {
     id: 'vendors',
     title: 'Apply to the companies that hire',
     minutes: 1,
-    why: 'This is where you get paid. Work volume varies by company and by county, and no single company keeps most inspectors busy, so apply to several today. Start with the fast-start companies; they don\'t need the Aspen Grove ABC# background check up front.',
+    why: 'This is the payoff. Work volume changes by company and by county, and one company rarely keeps you busy on its own, so apply to several today. Start with the fast-start ones. They don\'t make you get the Aspen Grove background check first.',
     isDirectory: true,
-    proTip: 'Have these open before you start: CP 575 (EIN), a W-9, a clear photo of your ID, your new bank account and routing numbers, and your COI if you have one. Applications go fast when everything is in one folder.',
+    proTip: 'Make one folder before you start: your EIN letter, a W-9, a clear photo of your ID, your bank account and routing numbers, and your COI if you have one. Then the applications fly.',
   },
 ];
 
@@ -506,34 +507,36 @@ export const LICENSE_NOTE = 'The inspections here (occupancy checks, insurance p
 // THE JOB — explains field inspection to people who've never heard of it.
 // ---------------------------------------------------------------------------
 export const JOB_INTRO = {
-  eyebrow: 'Never heard of this job? Start here.',
-  headline: 'What a field inspector actually does',
-  oneLiner: 'Banks, insurance companies and property managers need eyes on properties they can\'t visit themselves. You drive to the address, take photos, answer a short checklist on your phone, and submit it. Then you get paid for that job. That\'s it.',
+  eyebrow: 'Never heard of this job? Most people haven\'t.',
+  headline: 'So what is this job, exactly?',
+  oneLiner: 'A bank has a loan on a house in your town. They need to know if anybody still lives there. They are not flying in a guy from corporate. They\'re sending you. You drive over, take some photos, answer a few questions on your phone, hit submit, and get paid for that one. Then you go to the next one.',
   types: [
-    { title: 'Occupancy checks', body: 'For mortgage companies: is someone living at this house, and what shape is it in? Quick exterior photos, sometimes a door hanger.' },
-    { title: 'Insurance surveys', body: 'For insurers: photos of every side of a home or building, the roof, and a few measurements so they can write the policy.' },
-    { title: 'Property condition', body: 'Document damage, vacancy or repairs on homes and commercial buildings for lenders and property managers.' },
-    { title: 'Retail & business audits', body: 'Visit a store or business to confirm it exists, photograph displays, or check a location for a client.' },
+    { title: 'Occupancy checks', body: 'The bread and butter. Is someone living here? Is the grass up to your knees? A few photos and you\'re back in the car.' },
+    { title: 'Insurance surveys', body: 'An insurance company wants to see what they\'re insuring. You photograph every side, the roof, take a few measurements. Longer jobs, better pay.' },
+    { title: 'Property condition', body: 'Something\'s damaged, empty, or getting fixed, and a lender wants proof. You are the proof.' },
+    { title: 'Store & business audits', body: 'Walk into a store, check that the display is set up right, take pictures. Yes, people get paid for this.' },
   ],
+  dayTitle: 'What a day actually looks like',
   day: [
-    'Open the company apps and accept jobs near you.',
-    'Put the addresses in a route planner so you drive one loop.',
-    'At each stop: photos, a quick checklist on your phone.',
-    'Submit from your car. Most jobs need no paperwork at home.',
-    'Get paid per completed job by direct deposit.',
+    'Coffee. Open the company apps. Grab the jobs near you.',
+    'Dump the addresses into a route planner so you\'re not zigzagging across the county.',
+    'At each stop: photos, a short checklist on your phone, done.',
+    'Submit from the driver\'s seat. No paperwork waiting for you at home.',
+    'Get paid per job by direct deposit. Your car is the office. Your phone is the desk.',
   ],
+  perksTitle: 'Why people stick with it',
   perks: [
-    { title: 'Pick your own hours', body: 'Take jobs when it works for you: mornings, weekends, around another job.' },
-    { title: 'No boss over your shoulder', body: 'You work alone, outdoors, on your own route.' },
-    { title: 'Almost free to start', body: 'You need a phone and a car. Every tool on this site has a $0 option.' },
-    { title: 'Side income or full-time', body: 'Start with a few jobs a week. Add companies when you want more.' },
-    { title: 'No degree or license for most jobs', body: 'Occupancy and insurance photo work usually needs a background check, not a credential.' },
-    { title: 'Real tax write-offs', body: 'Business miles, your phone and supplies can lower your taxes as a 1099 contractor.' },
+    { title: 'You pick the hours', body: 'Mornings, weekends, between shifts at your other job. Nobody\'s checking your timecard.' },
+    { title: 'Nobody hovering', body: 'No boss over your shoulder. Just you, your route and whatever\'s on the radio.' },
+    { title: 'Costs almost nothing to start', body: 'A phone and a car. That\'s the buy-in. Every tool on this page has a free option.' },
+    { title: 'Side money or the main thing', body: 'Start with a few jobs a week. Want more? Sign up with more companies.' },
+    { title: 'No degree. No license for most of it.', body: 'Occupancy and insurance photo work usually needs a background check, not a diploma.' },
+    { title: 'Your miles become write-offs', body: 'Log your business miles and they come off your taxable income. Driving around finally pays you twice.' },
   ],
-  fitYes: 'Good fit if you like driving, notice details, work well alone, and want flexible income.',
-  fitNo: 'Not a fit if you need guaranteed hours or a steady paycheck. Volume depends on your area and how many companies you join.',
-  careerTitle: 'It builds a résumé for bigger work',
-  career: 'Every inspection is documented experience: assessing property condition, photo evidence, written reports, hard deadlines, and running your own business. That experience is a natural first step toward roles like these:',
+  fitYes: 'You\'ll like this if you like driving, notice stuff other people miss, and don\'t need somebody telling you what to do all day.',
+  fitNo: 'Skip it if you need a guaranteed 40 hours and the same check every Friday. Work comes and goes with your area and how many companies you join.',
+  careerTitle: 'And it\'s not a dead end',
+  career: 'Every inspection is proof you can size up a property, document it, write it up and hit a deadline without anyone babysitting you. Stack up a few hundred and it reads like real experience on a résumé, because it is. People use it as a stepping stone into:',
   careerPaths: [
     'Insurance claims adjuster (state license)',
     'Licensed home inspector',
@@ -541,7 +544,10 @@ export const JOB_INTRO = {
     'Construction draw inspections',
     'Property management & preservation',
   ],
+  resumeLabel: 'What your résumé line could look like in a few months',
   resumeLine: 'Completed 150+ residential and insurance property inspections as an independent contractor for national inspection networks; documented property condition with GPS-verified photos and submitted reports on deadline.',
+  resumeNote: 'Use your real numbers. Your mileage app keeps the receipts.',
+  cta: 'Alright, I\'m in. Set me up',
 };
 
 // ---------------------------------------------------------------------------
@@ -550,7 +556,7 @@ export const JOB_INTRO = {
 // ---------------------------------------------------------------------------
 export const PAY_REALITY = {
   headline: 'What it actually pays',
-  intro: 'You\'re paid a flat rate per job, not by the hour. Your real hourly rate depends on how many jobs you stack per drive. That\'s why routing and mileage tracking come first.',
+  intro: 'Straight talk: you get paid per job, not per hour. So your real hourly rate comes down to how many jobs you can stack into one drive. That\'s why the setup has you planning routes and tracking miles before you ever apply.',
   items: [
     {
       label: 'Occupancy checks (mortgage)',
@@ -574,7 +580,7 @@ export const PAY_REALITY = {
       url: 'https://www.ziprecruiter.com/Jobs/Independent-Field-Inspector',
     },
   ],
-  catch: 'The catch: you pay your own gas and car costs, rural routes mean long drives between jobs, and some companies pay slowly or not at all. Run every offer through the calculator below before you accept it.',
+  catch: 'Now the part nobody puts in the ad. Gas and car costs are on you. Rural routes mean long drives between stops. And a few companies pay slow, or not at all. So run every offer through the calculator below before you say yes.',
 };
 
 // Calculator defaults ("Is this job worth it?")
